@@ -3849,5 +3849,37 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "rano",
+    "at": "2026-11-29T10:33:26.164101+00:00",
+    "story": "Warframe dostane začiatkom decembra obrovský bezplatný update Tau, ktorý hráčov zavedie do druhej slnečnej sústavy.",
+    "headline": "Bezplatný update Tau do Warframe vyjde 9. decembra 2026",
+    "links": [
+      "https://zing.cz/article/warframe-se-v-prosinci-docka-masivniho-updatu",
+      "https://www.rockpapershotgun.com/warframe-is-ready-to-welcome-you-to-its-second-solar-system-as-its-big-free-tau-update-gets-an-early-december-release-date"
+    ],
+    "sources": [
+      "Rock Paper Shotgun",
+      "Zing.cz"
+    ],
+    "format": "carousel",
+    "category": "UPDATE",
+    "rumor": false,
+    "media_id": "18366572032222765",
+    "permalink": "https://www.instagram.com/p/DgUn8bIFq5R/",
+    "cost_usd": 0.0811,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Warframe dostane druhú slnečnú sústavu",
+    "facts": [
+      "Tau vyjde 9. decembra 2026 a je zadarmo",
+      "Prináša druhú slnečnú sústavu a mesto Fornax",
+      "Quest má približne 2 hodiny, vracia sa mód Spy"
+    ],
+    "photo_url": "https://zing.cz/cdn/media/images/m1wqmwcpt9oye676b0ae9f4a110e004881335.jpg",
+    "photo_credit": "Zing.cz"
   }
 ]
