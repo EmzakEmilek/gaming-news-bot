@@ -3881,5 +3881,42 @@
     ],
     "photo_url": "https://zing.cz/cdn/media/images/m1wqmwcpt9oye676b0ae9f4a110e004881335.jpg",
     "photo_credit": "Zing.cz"
+  },
+  {
+    "date": "2026-11-29",
+    "slot": "vecer",
+    "at": "2026-11-29T17:33:31.381715+00:00",
+    "story": "Týždeň v správach 23. – 29. novembra",
+    "headline": "5 herných správ týždňa: Silksong DLC a GTA 6 patch",
+    "links": [],
+    "sources": [
+      "Doupě.cz",
+      "Eurogamer",
+      "GameSpot",
+      "Gamepress.cz",
+      "Gematsu",
+      "Hrej.cz",
+      "IGN",
+      "Kotaku",
+      "PC Gamer",
+      "Polygon",
+      "Pure Xbox",
+      "Push Square",
+      "Rock Paper Shotgun",
+      "VGC"
+    ],
+    "format": "carousel",
+    "category": "TÝŽDEŇ",
+    "rumor": false,
+    "media_id": "18084015971729681",
+    "permalink": "https://www.instagram.com/p/DgVYBNYFAld/",
+    "cost_usd": 0.1121,
+    "story_id": null,
+    "concept": "digest",
+    "key": "digest:2026-11-29",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": null
   }
 ]
