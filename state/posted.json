@@ -3918,5 +3918,41 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-11-30",
+    "slot": "rano",
+    "at": "2026-11-30T10:35:53.386623+00:00",
+    "story": "Uniklo video zo zrušenej open-world Star Wars hry od EA s kódovým názvom Orca, ktorá vraj pripomína Uncharted.",
+    "headline": "Video vraj ukazuje zrušenú Star Wars hru Orca od EA",
+    "links": [
+      "https://www.polygon.com/star-wars-orca-game-canceled-leaked-footage/",
+      "https://kotaku.com/footage-of-eas-cancelled-open-world-star-wars-game-project-orca-appears-to-leak-online-2001001688",
+      "https://www.eurogamer.net/star-wars-orca-leaked-footage-ea-cancelled-ragtag",
+      "https://www.sector.sk/novinka/335108/unikla-ukazka-zo-zrusenej-star-wars-hry-od-ea-pripomina-dobrodruzstva-nathana-drakea.htm"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Kotaku",
+      "Polygon",
+      "Sector.sk"
+    ],
+    "format": "carousel",
+    "category": "RUMOR",
+    "rumor": true,
+    "media_id": "18140470807632160",
+    "permalink": "https://www.instagram.com/p/DgXNBPymwPz/",
+    "cost_usd": 0.3668,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Star Wars Orca: vraj uniklo video",
+    "facts": [
+      "Na Reddite sa objavil záber, ktorý vraj ukazuje Orca",
+      "EA záber nekomentovalo a pravosť videa nie je potvrdená",
+      "Orca vznikla z projektu Ragtag, ktorý viedla tvorkyňa série Uncharted"
+    ],
+    "photo_url": "https://img.sector.sk/files/novinky/0/2026/11-29-23-46-20//unikla-ukazka-zo-zrusenej-star-335108-9522364.jpg",
+    "photo_credit": "Sector.sk"
   }
 ]
