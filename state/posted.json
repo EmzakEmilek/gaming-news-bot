@@ -3988,5 +3988,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-01",
+    "slot": "rano",
+    "at": "2026-12-01T10:34:13.392809+00:00",
+    "story": "Valve zrušil februárový Steam Next Fest 2027, pretože nestíha spracovať nárast prihlásených hier a dem a chce vylepšiť fungovanie festivalu.",
+    "headline": "Valve nestíha kontrolovať hry a dema, ďalší Next Fest má byť v júni 2027",
+    "links": [
+      "https://www.videogameschronicle.com/news/valve-has-cancelled-its-february-2027-steam-next-fest-so-it-can-take-time-to-improve-how-it-works/",
+      "https://www.idnes.cz/hry/novinky/steam-next-fest-2027-unor-zruseni-budoucnost.A261201_085810_bw-novinky_oz#utm_source=rss&utm_medium=feed&utm_campaign=bonusweb&utm_content=main",
+      "https://www.gamesindustry.biz/valve-cancels-february-2027s-steam-next-fest-to-address-delays-in-review-and-onboarding-processes",
+      "https://www.eurogamer.net/steam-next-fest-february-2027-cancelled",
+      "https://gamepress.cz/steam-rusi-unorovy-next-fest-2027/"
+    ],
+    "sources": [
+      "Bonusweb",
+      "Eurogamer",
+      "Gamepress.cz",
+      "GamesIndustry.biz",
+      "VGC"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18046845020828584",
+    "permalink": "https://www.instagram.com/p/DgZxpQ8m0qD/",
+    "cost_usd": 0.1912,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Valve zrušil februárový Steam Next Fest",
+    "facts": [
+      "Februárový Next Fest 2027 je zrušený, ďalší má byť v júni",
+      "Prihlásených vývojárov Valve automaticky odhlási",
+      "Hra vydaná pred júnom sa na júnový festival nedostane"
+    ],
+    "photo_url": "https://www.videogameschronicle.com/files/2025/04/steam-logo.jpg",
+    "photo_credit": "VGC"
   }
 ]
