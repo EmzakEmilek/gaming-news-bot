@@ -4048,5 +4048,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": "Steam"
+  },
+  {
+    "date": "2026-12-02",
+    "slot": "rano",
+    "at": "2026-12-02T10:34:38.063778+00:00",
+    "story": "Microsoft údajne našiel kupca pre štúdio Arkane Lyon (Dishonored, Blade); hra Blade by tak mohla vyjsť v roku 2028, oficiálne potvrdenie chýba.",
+    "headline": "Štúdio za Dishonored a Deathloop je údajne blízko k predaju",
+    "links": [
+      "https://www.videogameschronicle.com/news/xbox-is-reportedly-close-to-selling-arkane-lyon-saving-the-studio-and-its-blade-game/",
+      "https://gamesite.zoznam.sk/tvorcovia-kultovej-serie-dishonored-unikaju-hrobarovi-z-lopaty-microsoft-je-blizko-k-dohode-ktora-zachrani-studio-aj-hru-blade/",
+      "https://hrej.cz/article/nadeje-pro-arkane-lyon-microsoft-mel-najit-kupce",
+      "https://zing.cz/article/xboxu-se-mozna-podari-prodat-arkane-lyon",
+      "https://www.sector.sk/novinka/335205/microsoft-udajne-nasiel-kupca-pre-arkane-lyon-vyvoj-blade-ma-pokracovat.htm"
+    ],
+    "sources": [
+      "Gamesite.sk",
+      "Hrej.cz",
+      "Sector.sk",
+      "VGC",
+      "Zing.cz"
+    ],
+    "format": "carousel",
+    "category": "BIZNIS",
+    "rumor": false,
+    "media_id": "18420878635083011",
+    "permalink": "https://www.instagram.com/p/DgcWdvQkS4j/",
+    "cost_usd": 0.1914,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Microsoft údajne našiel kupca pre Arkane",
+    "facts": [
+      "Microsoft má údajne blízko k predaju Arkane Lyon",
+      "Kupca nepoznáme, podľa The Verge to nie je Ubisoft",
+      "Marvel's Blade má vraj vyjsť v roku 2028"
+    ],
+    "photo_url": "https://www.videogameschronicle.com/files/2026/11/Marvels-Blade.jpg",
+    "photo_credit": "VGC"
   }
 ]
