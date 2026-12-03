@@ -4112,5 +4112,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": "Steam"
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "rano",
+    "at": "2026-12-03T10:36:17.610259+00:00",
+    "story": "Dan Houser, spoluzakladateľ Rockstaru, oznámil novú open-world satirickú hru vo vývoji; vydavateľom je Smilegate a odhalenie príde v roku 2027.",
+    "headline": "Dan Houser z Rockstaru oznámil satirickú open-world hru od Smilegate",
+    "links": [
+      "https://www.idnes.cz/hry/novinky/dan-houser-nova-hra-gta-absurd-ventures.A261203_092949_bw-novinky_oz#utm_source=rss&utm_medium=feed&utm_campaign=bonusweb&utm_content=main",
+      "https://doupe.zive.cz/zakladatel-rockstar-games-dan-houser-nasel-vydavatele-pro-novou-hru",
+      "https://www.pcgamer.com/games/action/rockstar-co-founder-dan-housers-new-gta-like-game-is-in-full-scale-development/",
+      "https://www.eurogamer.net/rockstar-founder-dan-houser-new-open-world-game-absurdaverse",
+      "https://kotaku.com/gta-5-and-red-dead-redemption-2-writer-dan-houser-says-his-new-comedy-open-world-game-is-headed-for-a-2027-reveal-2001002650"
+    ],
+    "sources": [
+      "Bonusweb",
+      "Doupě.cz",
+      "Eurogamer",
+      "Kotaku",
+      "PC Gamer"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18074931851784275",
+    "permalink": "https://www.instagram.com/p/Dge7cudobIs/",
+    "cost_usd": 0.5084,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Dan Houser oznámil novú open-world hru, vydá ju Smilegate",
+    "facts": [
+      "Houser oznámil komediálnu open-world hru z Absurdaverse",
+      "Vydá ju Smilegate, vyvíja ju štúdio Absurd Marin",
+      "Odhalenie hry príde v roku 2027"
+    ],
+    "photo_url": "https://cdn.mos.cms.futurecdn.net/TGnMkngHyqVbn7UkeTz2tf-1570-80.jpg",
+    "photo_credit": "PC Gamer"
   }
 ]
