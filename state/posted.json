@@ -4150,5 +4150,32 @@
     ],
     "photo_url": "https://cdn.mos.cms.futurecdn.net/TGnMkngHyqVbn7UkeTz2tf-1570-80.jpg",
     "photo_credit": "PC Gamer"
+  },
+  {
+    "date": "2026-12-03",
+    "slot": "vecer",
+    "at": "2026-12-03T17:39:14.312565+00:00",
+    "story": "Kvíz: The Sims",
+    "headline": "Kvíz: uhádneš hru? (odpoveď: The Sims)",
+    "links": [
+      "https://www.wikidata.org/wiki/Q184816"
+    ],
+    "sources": [
+      "Steam",
+      "Wikidata"
+    ],
+    "format": "carousel",
+    "category": "KVÍZ",
+    "rumor": false,
+    "media_id": "18014125928775914",
+    "permalink": "https://www.instagram.com/p/Dgfr2mdlbSX/",
+    "cost_usd": 0.0,
+    "story_id": null,
+    "concept": "quiz",
+    "key": "quiz:Q184816",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": "Steam"
   }
 ]
