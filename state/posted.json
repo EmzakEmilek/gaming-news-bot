@@ -4177,5 +4177,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": "Steam"
+  },
+  {
+    "date": "2026-12-04",
+    "slot": "rano",
+    "at": "2026-12-04T10:34:52.995577+00:00",
+    "story": "Dispatch dostane 2. sériu: AdHoc Studio ju potvrdilo teaserom a rozhodnutia z prvej hry ovplyvnia nový príbeh.",
+    "headline": "Hra Dispatch dostane 2. sériu, Aaron Paul to oznámil na koncerte",
+    "links": [
+      "https://www.pushsquare.com/news/2026/12/dispatch-season-2-now-official-in-the-early-stages-of-development",
+      "https://www.videogameschronicle.com/news/dispatch-season-2-is-in-development-adhoc-studio-has-confirmed/",
+      "https://www.eurogamer.net/dispatch-season-2-announced-aaron-paul-adhoc",
+      "https://www.ign.com/articles/dispatch-season-2-confirmed-by-adhoc-studio-in-new-teaser-video",
+      "https://www.gematsu.com/2026/12/dispatch-season-2-announced"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Gematsu",
+      "IGN",
+      "Push Square",
+      "VGC"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18350597743250535",
+    "permalink": "https://www.instagram.com/p/DghgFWkG3QZ/",
+    "cost_usd": 0.3234,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "AdHoc Studio oznámilo 2. sériu hry Dispatch teaserom",
+    "facts": [
+      "AdHoc Studio potvrdilo 2. sériu hry Dispatch",
+      "Štúdio plánuje preniesť voľby z 1. série",
+      "Dátum vydania ani platformy zatiaľ nie sú známe"
+    ],
+    "photo_url": "https://www.videogameschronicle.com/files/2026/12/Dispatch_Season2_Confirmation_16x9.jpg",
+    "photo_credit": "VGC"
   }
 ]
