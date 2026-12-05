@@ -4247,5 +4247,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "rano",
+    "at": "2026-12-05T10:34:01.236679+00:00",
+    "story": "Marvel's Wolverine dostal veľký bezplatný december update: nové bojové možnosti, kostým, Boss Rush a permadeath režim.",
+    "headline": "Bezplatný update do Marvel's Wolverine pridal permadeath režim",
+    "links": [
+      "https://gamepress.cz/marvels-wolverine-dostava-obri-bezplatnou-aktualizaci-pridava-boss-rush-permadeath-rezim-i-nove-schopnosti/",
+      "https://indian-tv.cz/clanek/wolverine-dostal-velkou-aktualizaci-nove-souboje-kostym-a-b5jqpj",
+      "https://www.eurogamer.net/marvels-wolverine-update-combat-permadeath-boss-rush",
+      "https://kotaku.com/wolverine-free-december-update-permadeath-boss-rush-2001004226",
+      "https://www.ign.com/articles/marvels-wolverine-update-adds-expanded-combat-options-new-suit-nightmare-trials-and-more"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Gamepress.cz",
+      "IGN",
+      "Indian-TV",
+      "Kotaku"
+    ],
+    "format": "carousel",
+    "category": "UPDATE",
+    "rumor": false,
+    "media_id": "18030500525875354",
+    "permalink": "https://www.instagram.com/p/DgkExxyIHVk/",
+    "cost_usd": 0.193,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Marvel's Wolverine: nový režim, jedna smrť",
+    "facts": [
+      "Update 1.003.000 pre Marvel's Wolverine je zadarmo",
+      "Štyri Nightmare Trials, medzi nimi boss súboje a nekonečné vlny nepriateľov",
+      "Nový permadeath režim, nové techniky a kostým"
+    ],
+    "photo_url": "https://assets-prd.ignimgs.com/2026/08/13/wolverine-again-1786621307864.jpg?width=1280&format=jpg&auto=webp&quality=80",
+    "photo_credit": "IGN"
   }
 ]
