@@ -4285,5 +4285,37 @@
     ],
     "photo_url": "https://assets-prd.ignimgs.com/2026/08/13/wolverine-again-1786621307864.jpg?width=1280&format=jpg&auto=webp&quality=80",
     "photo_credit": "IGN"
+  },
+  {
+    "date": "2026-12-05",
+    "slot": "vecer",
+    "at": "2026-12-05T17:35:40.928815+00:00",
+    "story": "Marvel's Iron Man mal byť údajne vyradený z The Game Awards po úniku záberov z hrania; správu priniesli viaceré portály, oficiálne potvrdenie chýba.",
+    "headline": "Bloomberg: trailer Marvel's Iron Man mal ísť na The Game Awards",
+    "links": [
+      "https://www.polygon.com/iron-man-not-in-game-awards/",
+      "https://www.ign.com/articles/marvels-iron-man-was-reportedly-removed-from-the-game-awards-following-gameplay-leak"
+    ],
+    "sources": [
+      "IGN",
+      "Polygon"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18134416273884553",
+    "permalink": "https://www.instagram.com/p/Dgk1CFQms71/",
+    "cost_usd": 0.2927,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Trailer Marvel's Iron Man mal ísť na Game Awards",
+    "facts": [
+      "Trailer vyšiel 3. decembra, show je 10. decembra",
+      "Podľa Bloombergu za zmenu mohol únik z augusta",
+      "Dôvod zmeny EA oficiálne nepotvrdilo, hra vyjde v roku 2027"
+    ],
+    "photo_url": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/iron-man-game.png?w=1600&h=900&fit=crop",
+    "photo_credit": "Polygon"
   }
 ]
