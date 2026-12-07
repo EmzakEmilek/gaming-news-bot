@@ -4388,5 +4388,39 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-07",
+    "slot": "rano",
+    "at": "2026-12-07T10:34:50.366219+00:00",
+    "story": "Šéf Crusader Kings 3 priznal, že nové scény z DLC písal s pomocou AI; udalosti zo hry zmiznú do Vianoc.",
+    "headline": "Šéf Crusader Kings 3 použil AI na nápady a formulácie v DLC Silk & Silver",
+    "links": [
+      "https://games.tiscali.cz/novinky/sef-crusader-kings-3-priznal-ze-nove-sceny-psal-s-pomoci-ai-udalosti-ze-hry-zmizi-do-vanoc-822637",
+      "https://www.rockpapershotgun.com/crusader-kings-3s-director-admits-to-using-ai-to-help-write-its-latest-dlc-and-concludes-that-the-main-problem-is-the-writing-was-bad-not-how-it-was-written",
+      "https://www.sector.sk/novinka/335449/paradox-je-znovu-pod-palbou-tentokrat-pre-ai.htm"
+    ],
+    "sources": [
+      "Games.cz",
+      "Rock Paper Shotgun",
+      "Sector.sk"
+    ],
+    "format": "carousel",
+    "category": "DLC",
+    "rumor": false,
+    "media_id": "18134876716839412",
+    "permalink": "https://www.instagram.com/p/DgpOdvcEXqR/",
+    "cost_usd": 0.2591,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Crusader Kings 3: AI v textoch",
+    "facts": [
+      "AI pomáhala s nápadmi a formuláciami pri niekoľkých udalostiach",
+      "Riaditeľove udalosti neprešli druhou kontrolou",
+      "Nové verzie udalostí prídu pred Vianocami"
+    ],
+    "photo_url": "https://img.sector.sk/files/novinky///paradox-zase-raz-pod-palbou-t-335449-1185266.jpg",
+    "photo_credit": "Sector.sk"
   }
 ]
