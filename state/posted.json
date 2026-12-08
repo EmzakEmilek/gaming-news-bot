@@ -4460,5 +4460,43 @@
     ],
     "photo_url": "https://images.pushsquare.com/91320df216b56/1280x720.jpg",
     "photo_credit": "Push Square"
+  },
+  {
+    "date": "2026-12-08",
+    "slot": "rano",
+    "at": "2026-12-08T10:35:38.733604+00:00",
+    "story": "Blizzard oficiálne potvrdil, že BlizzCon v roku 2027 nebude a vráti sa až v novembri 2028.",
+    "headline": "Blizzard potvrdil, že ďalší BlizzCon bude až 18. a 19. novembra 2028",
+    "links": [
+      "https://www.pcgamer.com/games/blizzcon-wont-be-back-until-november-2028/",
+      "https://news.xbox.com/en-us/2026/12/07/blizzard-announces-blizzcon-2028/",
+      "https://www.gematsu.com/2026/12/blizzcon-returns-in-november-2028",
+      "https://www.sector.sk/novinka/335506/blizzard-si-da-od-blizzconu-rocnu-pauzu-vrati-sa-az-v-roku-2028.htm",
+      "https://kotaku.com/blizzard-sets-date-for-its-next-blizzcon-2001005577"
+    ],
+    "sources": [
+      "Gematsu",
+      "Kotaku",
+      "PC Gamer",
+      "Sector.sk",
+      "Xbox Wire"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18063599579555176",
+    "permalink": "https://www.instagram.com/p/DgrzWdYlSvz/",
+    "cost_usd": 0.3917,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Blizzard vynechá BlizzCon v 2027",
+    "facts": [
+      "BlizzCon 2027 nebude, ďalší je 18. a 19. novembra 2028",
+      "V prvej polovici 2027 sa vráti Blizzard Showcase",
+      "Diablo 5 má podľa PC Gamer vyjsť na jar 2029"
+    ],
+    "photo_url": "https://xboxwire.thesourcemediaassets.com/sites/2/2026/12/2026_EOY_XboxWire_Hero_1920x1080-34deeacf9f45bf85a69e.jpg",
+    "photo_credit": "Xbox Wire"
   }
 ]
