@@ -4520,5 +4520,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": "Steam"
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "rano",
+    "at": "2026-12-09T10:34:30.054156+00:00",
+    "story": "Sony oznámilo vydavateľom konečný termín na objednávku výroby nových PS5 diskov (menej ako rok, december 2027), čo naznačuje koniec fyzických hier na PlayStation.",
+    "headline": "Sony dalo vydavateľom posledný termín na objednávku diskov pre PS4 a PS5",
+    "links": [
+      "https://www.videogameschronicle.com/news/sony-gives-game-publishers-their-final-deadline-date-for-ordering-new-playstation-game-discs/",
+      "https://gamesite.zoznam.sk/koniec-krabicovych-hier-pre-playstation-ma-uz-presny-datum-sony-oznamilo-vyvojarom-dokedy-si-mozu-objednat-vyrobu-novych-diskov/",
+      "https://hrej.cz/article/konec-krabicovych-her-playstation-termin-2027",
+      "https://zing.cz/article/konec-her-na-fyzickych-discich-se-blizi-playstation-mel-stanovit-finalni-termin",
+      "https://www.polygon.com/sony-ps5-physical-discs-ending-deadline/"
+    ],
+    "sources": [
+      "Gamesite.sk",
+      "Hrej.cz",
+      "Polygon",
+      "VGC",
+      "Zing.cz"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18006443621806030",
+    "permalink": "https://www.instagram.com/p/DguYA9XoEXf/",
+    "cost_usd": 0.1683,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Objednávky diskov končia 1. decembra 2027",
+    "facts": [
+      "Objednávky nových diskov končia 1. decembra",
+      "Hra objednaná včas môže vyjsť na disku aj v roku 2028",
+      "Dotlač už vydaných hier pokračuje"
+    ],
+    "photo_url": "https://hrej.cz/cdn/media/images/o94pwpqo1ad59kj6a6c8bf5a94c1140199031.jpg",
+    "photo_credit": "Hrej.cz"
   }
 ]
