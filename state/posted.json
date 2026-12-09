@@ -4558,5 +4558,31 @@
     ],
     "photo_url": "https://hrej.cz/cdn/media/images/o94pwpqo1ad59kj6a6c8bf5a94c1140199031.jpg",
     "photo_credit": "Hrej.cz"
+  },
+  {
+    "date": "2026-12-09",
+    "slot": "vecer",
+    "at": "2026-12-09T17:33:02.471097+00:00",
+    "story": "Zľava týždňa: Hollow Knight je na Steame za 7,39 € so zľavou 50 %",
+    "headline": "Hollow Knight je na Steame za 7,39 € so zľavou 50 %",
+    "links": [
+      "https://store.steampowered.com/app/367520/"
+    ],
+    "sources": [
+      "Steam"
+    ],
+    "format": "carousel",
+    "category": "ZĽAVA TÝŽDŇA",
+    "rumor": false,
+    "media_id": "18133358224878502",
+    "permalink": "https://www.instagram.com/p/DgvH6DBo2cd/",
+    "cost_usd": 0.024,
+    "story_id": null,
+    "concept": "deal",
+    "key": "deal:367520",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": "Steam"
   }
 ]
