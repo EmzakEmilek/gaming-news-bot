@@ -4584,5 +4584,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": "Steam"
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "rano",
+    "at": "2026-12-10T10:35:44.471289+00:00",
+    "story": "Uniklo trailer a obrázky remaku Star Wars: Knights of the Old Republic pred The Game Awards; Microsoft Store stránka ho ukázala a hra vraj vyjde rovno v Game Pass, oficiálne ukázanie príde na Game Awards.",
+    "headline": "Uniknutý trailer remaku Star Wars: KOTOR spomína Game Pass",
+    "links": [
+      "https://www.polygon.com/kotor-star-wars-knights-of-the-old-republic-remake-trailer-leak/",
+      "https://www.rockpapershotgun.com/star-wars-knights-of-the-old-republic-remake-trailer-and-screenshots-escape-geoff-keighleys-tractor-beam-showing-off-new-ebon-hawk-and-redesigned-cast",
+      "https://www.videogameschronicle.com/news/star-wars-kotor-remake-trailer-leaks-ahead-of-the-game-awards-appears-to-be-coming-to-xbox-game-pass/",
+      "https://www.purexbox.com/news/2026/12/star-wars-kotor-remake-gets-re-revealed-and-its-coming-to-xbox-game-pass",
+      "https://gamesite.zoznam.sk/xbox-store-predcasne-odhalil-star-wars-knights-of-the-old-republic-remake-hra-vyjde-rovno-v-game-passe/"
+    ],
+    "sources": [
+      "Gamesite.sk",
+      "Polygon",
+      "Pure Xbox",
+      "Rock Paper Shotgun",
+      "VGC"
+    ],
+    "format": "carousel",
+    "category": "RUMOR",
+    "rumor": true,
+    "media_id": "18114271181225184",
+    "permalink": "https://www.instagram.com/p/Dgw8835nEsn/",
+    "cost_usd": 0.2615,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Trailer KOTOR remaku uniknul z obchodu",
+    "facts": [
+      "Trailer remaku KOTOR uniknul z Microsoft Store",
+      "Podľa neho vyjde hra zrejme v Game Pass",
+      "Hra sa na The Game Awards možno ukáže 11. decembra o 1:30 nášho času"
+    ],
+    "photo_url": "https://www.videogameschronicle.com/files/2026/12/Screenshot-2026-12-10-100911.jpg",
+    "photo_credit": "VGC"
   }
 ]
