@@ -4622,5 +4622,32 @@
     ],
     "photo_url": "https://www.videogameschronicle.com/files/2026/12/Screenshot-2026-12-10-100911.jpg",
     "photo_credit": "VGC"
+  },
+  {
+    "date": "2026-12-10",
+    "slot": "vecer",
+    "at": "2026-12-10T17:33:21.266689+00:00",
+    "story": "Kvíz: Stardew Valley",
+    "headline": "Kvíz: uhádneš hru? (odpoveď: Stardew Valley)",
+    "links": [
+      "https://www.wikidata.org/wiki/Q23013817"
+    ],
+    "sources": [
+      "Steam",
+      "Wikidata"
+    ],
+    "format": "carousel",
+    "category": "KVÍZ",
+    "rumor": false,
+    "media_id": "18102440168432188",
+    "permalink": "https://www.instagram.com/p/DgxsvgNGOKT/",
+    "cost_usd": 0.0,
+    "story_id": null,
+    "concept": "quiz",
+    "key": "quiz:Q23013817",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": "Steam"
   }
 ]
