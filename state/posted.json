@@ -4649,5 +4649,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": "Steam"
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "rano",
+    "at": "2026-12-11T10:34:17.125684+00:00",
+    "story": "Star Wars: Knights of the Old Republic Remake bol oficiálne odhalený na The Game Awards: vyjde v roku 2027 na PS5, Xbox, Switch 2 aj PC a hneď v Game Pass, vracia sa Jennifer Hale ako Bastila.",
+    "headline": "Star Wars: KOTOR Remake ukázali na The Game Awards, dátum chýba",
+    "links": [
+      "https://gamesite.zoznam.sk/pat-rokov-cakania-a-neistoty-sa-konecne-skoncilo-studio-saber-interactive-ukazalo-znovuzrodeny-kotor-remake/",
+      "https://gamepress.cz/star-wars-kotor-remake-se-ukazal-novy-trailer/",
+      "https://www.purexbox.com/news/2026/12/star-wars-kotor-remake-gets-re-revealed-but-is-it-definitely-on-xbox-game-pass",
+      "https://indian-tv.cz/clanek/star-wars-knights-of-the-old-republic-remake-fbjvzx",
+      "https://games.tiscali.cz/novinky/remake-knights-of-the-old-republic-se-po-uniku-ukazal-i-oficialne-na-podium-dorazila-jennifer-hale-825359"
+    ],
+    "sources": [
+      "Gamepress.cz",
+      "Games.cz",
+      "Gamesite.sk",
+      "Indian-TV",
+      "Pure Xbox"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18087352346723373",
+    "permalink": "https://www.instagram.com/p/DgzhlFQFfWH/",
+    "cost_usd": 0.2157,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Star Wars: KOTOR Remake má trailer",
+    "facts": [
+      "Remake KOTOR ukázali na The Game Awards 2026",
+      "Vyjde na PC, PS5, Xbox a Switch 2, dátum zatiaľ nie je",
+      "Bastilu Shan opäť nahovorí Jennifer Hale"
+    ],
+    "photo_url": "https://gamesite.zoznam.sk/wp-content/uploads/2026/12/Gamesitesk-StarWarsKOTORREmake.jpeg",
+    "photo_credit": "Gamesite.sk"
   }
 ]
