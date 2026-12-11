@@ -4687,5 +4687,35 @@
     ],
     "photo_url": "https://gamesite.zoznam.sk/wp-content/uploads/2026/12/Gamesitesk-StarWarsKOTORREmake.jpeg",
     "photo_credit": "Gamesite.sk"
+  },
+  {
+    "date": "2026-12-11",
+    "slot": "vecer",
+    "at": "2026-12-11T17:34:08.021218+00:00",
+    "story": "Názor: Šéf Crusader Kings 3 priznal, že nové scény z DLC písal s pomocou AI; udalosti zo hry zmiznú do Vianoc.",
+    "headline": "AI v platenom DLC: štúdio to má uviesť pri predaji",
+    "links": [
+      "https://games.tiscali.cz/novinky/sef-crusader-kings-3-priznal-ze-nove-sceny-psal-s-pomoci-ai-udalosti-ze-hry-zmizi-do-vanoc-822637",
+      "https://www.rockpapershotgun.com/crusader-kings-3s-director-admits-to-using-ai-to-help-write-its-latest-dlc-and-concludes-that-the-main-problem-is-the-writing-was-bad-not-how-it-was-written",
+      "https://www.sector.sk/novinka/335449/paradox-je-znovu-pod-palbou-tentokrat-pre-ai.htm"
+    ],
+    "sources": [
+      "Games.cz",
+      "Rock Paper Shotgun",
+      "Sector.sk"
+    ],
+    "format": "carousel",
+    "category": "NÁZOR",
+    "rumor": false,
+    "media_id": "18023319998954588",
+    "permalink": "https://www.instagram.com/p/Dg0RoMuHNxl/",
+    "cost_usd": 0.1286,
+    "story_id": null,
+    "concept": "take",
+    "key": "take:https://games.tiscali.cz/novinky/sef-crusader-kings-3-priznal-ze-nove-sceny-psal-s-pomoci-ai-udalosti-ze-hry-zmizi-do-vanoc-822637",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": null
   }
 ]
