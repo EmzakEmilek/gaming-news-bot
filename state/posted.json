@@ -4717,5 +4717,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "rano",
+    "at": "2026-12-12T10:35:03.694639+00:00",
+    "story": "Injustice 3 dostalo trailer so všetkými hrdinami a zloduchmi; odhalili obsah edícií, Harley Quinn je bonus za predobjednávku na PS5 a zberateľská edícia za 300 dolárov mohla prezradiť ďalších bojovníkov.",
+    "headline": "NetherRealm oznámil Injustice 3 s trailerom na The Game Awards",
+    "links": [
+      "https://www.ign.com/articles/injustice-3-trailer-every-hero-and-villain-in-the-dc-game",
+      "https://www.nintendolife.com/news/2026/12/injustice-3-character-roster-revealed",
+      "https://kotaku.com/injustice-3-playable-characters-collectors-edition-reveal-2001007899",
+      "https://www.pushsquare.com/news/2026/12/harley-quinn-is-a-pre-order-bonus-for-injustice-3-on-ps5",
+      "https://www.gamespot.com/articles/why-is-the-injustice-3-tga-trailer-lying-to-me/"
+    ],
+    "sources": [
+      "GameSpot",
+      "IGN",
+      "Kotaku",
+      "Nintendo Life",
+      "Push Square"
+    ],
+    "format": "carousel",
+    "category": "DÁTUM VYDANIA",
+    "rumor": false,
+    "media_id": "17983504731171459",
+    "permalink": "https://www.instagram.com/p/Dg2GevvkZYT/",
+    "cost_usd": 0.3249,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Injustice 3 vyjde 27. apríla 2027",
+    "facts": [
+      "Dátum vydania: 27. apríla 2027",
+      "Predobjednávka na PS5 dá Harley Quinn a prístup do bety",
+      "Krabica edície za 300 dolárov v Amazon Germany ukazuje logá ďalších postáv"
+    ],
+    "photo_url": "https://assets-prd.ignimgs.com/2026/12/11/mixcollage-11-dec-2026-12-18-pm-1123-1797009797161.jpg?width=1280&format=jpg&auto=webp&quality=80",
+    "photo_credit": "IGN"
   }
 ]
