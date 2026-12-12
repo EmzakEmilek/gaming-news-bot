@@ -4755,5 +4755,32 @@
     ],
     "photo_url": "https://assets-prd.ignimgs.com/2026/12/11/mixcollage-11-dec-2026-12-18-pm-1123-1797009797161.jpg?width=1280&format=jpg&auto=webp&quality=80",
     "photo_credit": "IGN"
+  },
+  {
+    "date": "2026-12-12",
+    "slot": "vecer",
+    "at": "2026-12-12T17:33:12.956296+00:00",
+    "story": "Pred 25 rokmi vyšla hra Europa Universalis II",
+    "headline": "Pred 25 rokmi vyšla hra Europa Universalis II",
+    "links": [
+      "https://en.wikipedia.org/wiki/Europa_Universalis_II"
+    ],
+    "sources": [
+      "Wikipédia",
+      "Wikidata"
+    ],
+    "format": "carousel",
+    "category": "RETRO",
+    "rumor": false,
+    "media_id": "18587520994078915",
+    "permalink": "https://www.instagram.com/p/Dg22UUKlR81/",
+    "cost_usd": 0.0462,
+    "story_id": null,
+    "concept": "retro",
+    "key": "retro:Q765103",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": null
   }
 ]
