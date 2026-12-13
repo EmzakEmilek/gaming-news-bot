@@ -4814,5 +4814,39 @@
     ],
     "photo_url": "https://images.pushsquare.com/a008c08b10ff1/1280x720.jpg",
     "photo_credit": "Push Square"
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "vecer",
+    "at": "2026-12-13T17:34:15.410954+00:00",
+    "story": "EVE Online zasiahol únik dát: unikli mená postáv a u niektorých aj skutočné mená hráčov, komunita sa obáva o špionážne siete v hre.",
+    "headline": "EVE Online: únik dát odhalil mená postáv a u niektorých aj skutočné mená",
+    "links": [
+      "https://www.polygon.com/eve-online-2026-data-breach/",
+      "https://www.eurogamer.net/eve-online-data-breach-fenris-creations-character-names",
+      "https://www.pcgamer.com/games/mmo/eve-online-suffers-data-breach-with-player-identities-compromised-and-the-community-worries-this-may-put-in-game-spy-networks-at-risk-someone-could-use-this-information-to-work-out-which-characters-are-yours/"
+    ],
+    "sources": [
+      "Eurogamer",
+      "PC Gamer",
+      "Polygon"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18125108927521683",
+    "permalink": "https://www.instagram.com/p/Dg5bOwvFaJM/",
+    "cost_usd": 0.2096,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Únik dát z EVE Online môže odhaliť špiónov",
+    "facts": [
+      "Únik z 5. decembra odhalil e-maily a mená postáv",
+      "U niektorých unikli aj celé mená a dátumy narodenia",
+      "Heslá a platobné údaje neunikli, zapni si 2FA"
+    ],
+    "photo_url": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/eve-oracle-navy-attack-battlecruiser-2.png?w=1600&h=900&fit=crop",
+    "photo_credit": "Polygon"
   }
 ]
