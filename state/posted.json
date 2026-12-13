@@ -4782,5 +4782,37 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-13",
+    "slot": "rano",
+    "at": "2026-12-13T10:33:12.451847+00:00",
+    "story": "Sony Pictures Animation vytvorilo pre Fortnite Winterfest 2026 originálny krátky film.",
+    "headline": "Sony Pictures Animation spravilo pre Fortnite Winterfest 2026 krátky film",
+    "links": [
+      "https://www.pushsquare.com/news/2026/12/sony-pictures-animation-creates-original-short-for-fortnite-winterfest",
+      "https://www.sector.sk/video/105824/fortnite-predstavuje-winterfest-2026-kratkym-filmom.htm"
+    ],
+    "sources": [
+      "Push Square",
+      "Sector.sk"
+    ],
+    "format": "carousel",
+    "category": "TRAILER",
+    "rumor": false,
+    "media_id": "18109924867990267",
+    "permalink": "https://www.instagram.com/p/Dg4rC_TFinG/",
+    "cost_usd": 0.0724,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Fortnite má na zimu vlastný krátky film",
+    "facts": [
+      "Winterfest 2026 vo Fortnite začne 17. decembra",
+      "Krátky film vytvorilo Sony Pictures Animation",
+      "Denné darčeky získaš len prihlásením do hry"
+    ],
+    "photo_url": "https://images.pushsquare.com/a008c08b10ff1/1280x720.jpg",
+    "photo_credit": "Push Square"
   }
 ]
