@@ -4848,5 +4848,41 @@
     ],
     "photo_url": "https://static0.polygonimages.com/wordpress/wp-content/uploads/2026/12/eve-oracle-navy-attack-battlecruiser-2.png?w=1600&h=900&fit=crop",
     "photo_credit": "Polygon"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "rano",
+    "at": "2026-12-14T10:33:50.787356+00:00",
+    "story": "Xbox AI moderácia omylom zablokovala hráčov, ktorí v GTA 6 odomkli achievement s vulgárnym názvom; Microsoft vydal vyhlásenie, že účty boli suspendované nesprávne.",
+    "headline": "Xbox omylom suspendoval hráčov GTA 6 pre názov achievementu",
+    "links": [
+      "https://www.videogameschronicle.com/news/xbox-says-players-are-being-incorrectly-suspended-after-earning-gta-6-achievement-with-swearing-in-its-title/",
+      "https://kotaku.com/grand-theft-auto-vi-gta6-rockstar-achievement-ai-xbox-profile-ban-2001008472",
+      "https://www.ign.com/articles/microsoft-issues-statement-after-ai-moderation-incorrectly-banned-xbox-users-for-unlocking-profanity-riddled-gta-6-achievement",
+      "https://hrej.cz/article/zahral-si-gta-6-a-dostal-ban-xbox-trestal-za-nevhodny-nazev-achievementu"
+    ],
+    "sources": [
+      "Hrej.cz",
+      "IGN",
+      "Kotaku",
+      "VGC"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18102684155432597",
+    "permalink": "https://www.instagram.com/p/Dg7P6hYFS9G/",
+    "cost_usd": 0.1567,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "GTA 6: ban za názov achievementu",
+    "facts": [
+      "Achievement z GTA 6 mal vulgárny názov a zverejnil sa na profile",
+      "Hráčov nahlásili a automatická moderácia im dala dvojdňový ban",
+      "Microsoft chybu priznal, opravil ju a tresty ruší"
+    ],
+    "photo_url": "https://www.videogameschronicle.com/files/2026/11/GTA-6-Xbox.jpg",
+    "photo_credit": "VGC"
   }
 ]
