@@ -4884,5 +4884,37 @@
     ],
     "photo_url": "https://www.videogameschronicle.com/files/2026/11/GTA-6-Xbox.jpg",
     "photo_credit": "VGC"
+  },
+  {
+    "date": "2026-12-14",
+    "slot": "vecer",
+    "at": "2026-12-14T17:33:48.270330+00:00",
+    "story": "Vychádza tento týždeň 14. – 20. decembra",
+    "headline": "Tento týždeň vychádza: Dome Keeper, Silver Palace a ďalšie",
+    "links": [
+      "https://www.rockpapershotgun.com/this-week-in-pc-games-fight-an-alien-horde-in-a-mech-carrying-a-bullet-factory-on-its-back-find-your-twin-in-a-monochromatic-crowd-and-travel-japans-low-poly-lowlands-in-the-cabin-of-a-retro-train",
+      "https://www.pushsquare.com/guides/these-25plus-ps5-and-ps-plus-games-are-coming-out-this-week-14th-20th-december",
+      "https://www.gematsu.com/2026/12/this-weeks-japanese-game-releases-silver-palace-sunsoft-is-back-retro-game-selection-2-more",
+      "https://www.purexbox.com/news/2026/12/these-20plus-games-are-coming-to-xbox-next-week-december-14-18"
+    ],
+    "sources": [
+      "Gematsu",
+      "Pure Xbox",
+      "Push Square",
+      "Rock Paper Shotgun"
+    ],
+    "format": "carousel",
+    "category": "VYCHÁDZA",
+    "rumor": false,
+    "media_id": "18115765850185247",
+    "permalink": "https://www.instagram.com/p/Dg7_-b4Fs38/",
+    "cost_usd": 0.1837,
+    "story_id": null,
+    "concept": "radar",
+    "key": "radar:2026-12-14",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": null
   }
 ]
