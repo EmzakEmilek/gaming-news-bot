@@ -4916,5 +4916,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-15",
+    "slot": "rano",
+    "at": "2026-12-15T10:34:26.993363+00:00",
+    "story": "Larian oznámil, že prvé gameplay zábery z Divinity ukáže v apríli 2027 na PAX East; 90-minútová ukážka, štúdio tvrdí, že hra „robí z Baldur's Gate 3 lineárnu hru“.",
+    "headline": "Larian Studios ukáže prvé gameplay zábery z Divinity na PAX East",
+    "links": [
+      "https://gamesite.zoznam.sk/larian-ukaze-divinity-v-aprili-2027-007-first-light-prekonal-5-milionov-a-uloha-geralta-v-zaklinacovi-4-quest-log-119/",
+      "https://www.sector.sk/novinka/335906/larian-studios-ukaze-prve-gameplay-zabery-z-divinity-na-pax-east.htm",
+      "https://www.videogameschronicle.com/news/larian-sets-divinity-gameplay-reveal-says-it-makes-baldurs-gate-3-look-like-a-linear-game/",
+      "https://www.eurogamer.net/after-the-runaway-success-of-baldurs-gate-3-were-finally-getting-our-first-look-at-larians-divinity-gameplay-in-april-2027",
+      "https://www.pushsquare.com/news/2026/12/baldurs-gate-3-dev-announces-90-minute-divinity-gameplay-blowout-for-2027"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Gamesite.sk",
+      "Push Square",
+      "Sector.sk",
+      "VGC"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18119383427030242",
+    "permalink": "https://www.instagram.com/p/Dg90xkrlU32/",
+    "cost_usd": 0.2017,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Divinity: 90 minút na PAX East",
+    "facts": [
+      "Divinity ukážu naživo 22. apríla 2027",
+      "Ukážku z PAX East budú vysielať aj online",
+      "Vincke tvrdí, že v Divinity je viac voľby než v Baldur's Gate 3"
+    ],
+    "photo_url": "https://www.videogameschronicle.com/files/2025/12/Divinity-1.jpg",
+    "photo_credit": "VGC"
   }
 ]
