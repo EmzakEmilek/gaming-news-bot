@@ -4976,5 +4976,37 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-16",
+    "slot": "rano",
+    "at": "2026-12-16T10:37:19.284404+00:00",
+    "story": "Final Fantasy VII Revelation si vyžiada 250 GB alebo viac miesta na SSD, o 40 GB viac než GTA 6.",
+    "headline": "Final Fantasy VII Revelation si na PC vyžiada 250 GB alebo viac na SSD",
+    "links": [
+      "https://www.eurogamer.net/final-fantasy-7-revelation-specs-250gb-or-more-ssd-gta-6",
+      "https://www.rockpapershotgun.com/final-fantasy-vii-revelation-wants-a-whopping-250gb-of-ssd-space-which-sucks-when-these-shinra-esque-corps-are-making-memory-so-expensive"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Rock Paper Shotgun"
+    ],
+    "format": "carousel",
+    "category": "HARDVÉR",
+    "rumor": false,
+    "media_id": "18135625945876723",
+    "permalink": "https://www.instagram.com/p/DhAZ6tHG9A8/",
+    "cost_usd": 0.6195,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Final Fantasy VII Revelation: 250 GB",
+    "facts": [
+      "Revelation chce na PC 250 GB alebo viac",
+      "GTA 6 má na konzole približne 212 GB",
+      "Hra vyjde 8. apríla 2027 na štyroch platformách"
+    ],
+    "photo_url": "https://assetsio.gnwcdn.com/cloud-storage.jpg?width=1200&height=630&fit=crop&enable=upscale&auto=webp",
+    "photo_credit": "Eurogamer"
   }
 ]
