@@ -5084,5 +5084,32 @@
     ],
     "photo_url": "https://hrej.cz/cdn/media/images/4juzcu0jipr3o1z6b22f30562e5b445897298.jpg",
     "photo_credit": "Hrej.cz"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "vecer",
+    "at": "2026-12-17T17:32:46.136831+00:00",
+    "story": "Kvíz: The Sims 2",
+    "headline": "Kvíz: uhádneš hru? (odpoveď: The Sims 2)",
+    "links": [
+      "https://www.wikidata.org/wiki/Q182771"
+    ],
+    "sources": [
+      "Steam",
+      "Wikidata"
+    ],
+    "format": "carousel",
+    "category": "KVÍZ",
+    "rumor": false,
+    "media_id": "18079676357772515",
+    "permalink": "https://www.instagram.com/p/DhDuPQ1CeNj/",
+    "cost_usd": 0.0,
+    "story_id": null,
+    "concept": "quiz",
+    "key": "quiz:Q182771",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": "Steam"
   }
 ]
