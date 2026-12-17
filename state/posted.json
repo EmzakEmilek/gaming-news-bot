@@ -5046,5 +5046,43 @@
     ],
     "photo_url": "https://cdn.mos.cms.futurecdn.net/o9tP4wjvnzfaShCeWxMMZH-2560-80.jpg",
     "photo_credit": "PC Gamer"
+  },
+  {
+    "date": "2026-12-17",
+    "slot": "rano",
+    "at": "2026-12-17T10:33:55.590050+00:00",
+    "story": "Squadron 42 dostal po rokoch čakania presný dátum vydania: hra vyjde 30. júna 2027, ide o singleplayerovú kampaň zo Star Citizen s hviezdnym obsadením.",
+    "headline": "Squadron 42 zo sveta Star Citizen vyjde 30. júna 2027 na PC",
+    "links": [
+      "https://hrej.cz/article/konecne-jsme-se-dockali-squadron-42-ma-presne-datum-vydani",
+      "https://indian-tv.cz/clanek/ambiciozni-squadron-42-ma-konecne-datum-vydani-3odkjg",
+      "https://www.rockpapershotgun.com/star-citizen-spinoff-squadron-42-and-its-budget-inflating-cast-of-famous-faces-finally-has-a-release-date-almost-a-decade-and-a-half-after-it-was-first-announced",
+      "https://zing.cz/article/squadron-42-po-dlouhem-cekani-odhalilo-presne-datum-vydani",
+      "https://www.eurogamer.net/star-citizen-squadron-42-release-date-hollywood-actors"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Hrej.cz",
+      "Indian-TV",
+      "Rock Paper Shotgun",
+      "Zing.cz"
+    ],
+    "format": "carousel",
+    "category": "DÁTUM VYDANIA",
+    "rumor": false,
+    "media_id": "17936065179166897",
+    "permalink": "https://www.instagram.com/p/DhC-Txllu3k/",
+    "cost_usd": 0.1036,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Squadron 42 konečne dostal dátum",
+    "facts": [
+      "Squadron 42 vyjde 30. júna 2027 na PC",
+      "VR podpora bude dostupná od prvého dňa",
+      "Hra vyjde cez Steam aj platformu Roberts Space Industries"
+    ],
+    "photo_url": "https://hrej.cz/cdn/media/images/4juzcu0jipr3o1z6b22f30562e5b445897298.jpg",
+    "photo_credit": "Hrej.cz"
   }
 ]
