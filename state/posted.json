@@ -5149,5 +5149,33 @@
     ],
     "photo_url": "https://www.videogameschronicle.com/files/2026/12/GTA-6-All-Endings-Explained-9.jpg",
     "photo_credit": "VGC"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "vecer",
+    "at": "2026-12-18T17:33:39.939110+00:00",
+    "story": "Názor: Final Fantasy VII Revelation si vyžiada 250 GB alebo viac miesta na SSD, o 40 GB viac než GTA 6.",
+    "headline": "Final Fantasy VII Revelation: podľa mňa 250 GB nie je cena za grafiku",
+    "links": [
+      "https://www.eurogamer.net/final-fantasy-7-revelation-specs-250gb-or-more-ssd-gta-6",
+      "https://www.rockpapershotgun.com/final-fantasy-vii-revelation-wants-a-whopping-250gb-of-ssd-space-which-sucks-when-these-shinra-esque-corps-are-making-memory-so-expensive"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Rock Paper Shotgun"
+    ],
+    "format": "carousel",
+    "category": "NÁZOR",
+    "rumor": false,
+    "media_id": "18114857075257262",
+    "permalink": "https://www.instagram.com/p/DhGTI5AFqhW/",
+    "cost_usd": 0.1382,
+    "story_id": null,
+    "concept": "take",
+    "key": "take:https://www.eurogamer.net/final-fantasy-7-revelation-specs-250gb-or-more-ssd-gta-6",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": null
   }
 ]
