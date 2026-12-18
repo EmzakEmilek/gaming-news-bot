@@ -5111,5 +5111,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": "Steam"
+  },
+  {
+    "date": "2026-12-18",
+    "slot": "rano",
+    "at": "2026-12-18T10:35:35.458498+00:00",
+    "story": "GTA 6 je najväčšia herná premiéra v histórii USA: je najpredávanejšou hrou na PS5 aj Xbox a prekonáva rekordy predaja, čím ťahá rekordný november herného priemyslu.",
+    "headline": "GTA 6 je podľa Circany najväčšia herná premiéra v histórii USA",
+    "links": [
+      "https://indian-tv.cz/clanek/grand-theft-auto-vi-je-nejvetsi-herni-premierou-v-historii-usa-ae506q",
+      "https://www.videogameschronicle.com/news/gta-6-smashes-us-sales-records-fuelling-the-games-industrys-biggest-november-on-record/",
+      "https://www.pushsquare.com/news/2026/12/gta-6-is-already-the-ps5s-best-selling-game-in-usa",
+      "https://www.purexbox.com/news/2026/12/unsurprisingly-gta-6-is-xboxs-best-selling-game-in-the-usa",
+      "https://www.gamesindustry.biz/gta-6-tops-newzoos-november-console-revenue-and-mau-charts-after-12-days-on-sale"
+    ],
+    "sources": [
+      "GamesIndustry.biz",
+      "Indian-TV",
+      "Pure Xbox",
+      "Push Square",
+      "VGC"
+    ],
+    "format": "carousel",
+    "category": "BIZNIS",
+    "rumor": false,
+    "media_id": "17939544660422489",
+    "permalink": "https://www.instagram.com/p/DhFjSyiEUXF/",
+    "cost_usd": 0.3723,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "GTA 6: rekordný launch v dolároch",
+    "facts": [
+      "GTA 6: najväčší herný launch v USA",
+      "GTA 6 vedie predaje na PS5 aj Xbox Series",
+      "November v USA: 7,14 miliardy dolárov"
+    ],
+    "photo_url": "https://www.videogameschronicle.com/files/2026/12/GTA-6-All-Endings-Explained-9.jpg",
+    "photo_credit": "VGC"
   }
 ]
