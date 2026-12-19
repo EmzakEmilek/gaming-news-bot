@@ -5209,5 +5209,43 @@
     ],
     "photo_url": "https://images.pushsquare.com/3a6df50e46f7d/1280x720.jpg",
     "photo_credit": "Push Square"
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "vecer",
+    "at": "2026-12-19T17:33:35.683572+00:00",
+    "story": "Xbox a Skydance oficiálne oznámili film Halo a seriál Warcraft; spolupráca sa rozširuje o nové adaptácie obľúbených značiek.",
+    "headline": "Xbox a Skydance pripravujú film Halo a seriál Warcraft",
+    "links": [
+      "https://www.polygon.com/halo-movie-warcraft-show/",
+      "https://www.gamesindustry.biz/xbox-partners-with-skydance-for-halo-movie-and-warcraft-tv-series",
+      "https://www.gamespot.com/articles/new-halo-movie-and-warcraft-tv-series-announced-by-skydance/",
+      "https://www.sector.sk/novinka/336185/xbox-a-skydance-rozsiruju-spolupracu-pripravuju-film-halo-a-serial-warcraft.htm",
+      "https://kotaku.com/xbox-reveals-a-halo-movie-and-warcraft-tv-show-are-officially-on-the-way-2001010879"
+    ],
+    "sources": [
+      "GameSpot",
+      "GamesIndustry.biz",
+      "Kotaku",
+      "Polygon",
+      "Sector.sk"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18077328746685562",
+    "permalink": "https://www.instagram.com/p/DhI37C9iVtg/",
+    "cost_usd": 0.1433,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Halo dostane film, Warcraft seriál",
+    "facts": [
+      "Xbox a Skydance chystajú film Halo a seriál Warcraft",
+      "Warcraft bude produkovať tím, ktorý stojí za seriálom Fallout",
+      "Termín ani obsadenie nie sú známe"
+    ],
+    "photo_url": "https://img.sector.sk/files/novinky/0/2026/12-19-9-52-58-425080389a4e/xbox-a-skydance-rozsiruju-spol-image-4493.jpg",
+    "photo_credit": "Sector.sk"
   }
 ]
