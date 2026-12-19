@@ -5177,5 +5177,37 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-19",
+    "slot": "rano",
+    "at": "2026-12-19T10:35:02.514363+00:00",
+    "story": "Nintendo odvysiela budúci týždeň špeciálny Direct venovaný hranému filmu The Legend of Zelda, prvý trailer príde ešte pred Vianocami.",
+    "headline": "Nintendo odvysiela 22. decembra Direct s prvým pohľadom na hraný film The Legend of Zelda",
+    "links": [
+      "https://www.eurogamer.net/were-finally-getting-our-first-legend-of-zelda-trailer-courtesy-of-a-dedicated-nintendo-direct-next-week",
+      "https://www.pushsquare.com/news/2026/12/sonys-live-action-zelda-movie-to-get-first-trailer-before-xmas"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Push Square"
+    ],
+    "format": "carousel",
+    "category": "TRAILER",
+    "rumor": false,
+    "media_id": "18118610849151856",
+    "permalink": "https://www.instagram.com/p/DhIIBm0ITN5/",
+    "cost_usd": 0.2887,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Prvý Zelda trailer príde 22. decembra",
+    "facts": [
+      "Direct o filme The Legend of Zelda je 22. decembra o 15:00",
+      "Ukáže sa prvý pohľad na film, hry sa preberať nebudú",
+      "Film vyjde v kinách 30. apríla 2027"
+    ],
+    "photo_url": "https://images.pushsquare.com/3a6df50e46f7d/1280x720.jpg",
+    "photo_credit": "Push Square"
   }
 ]

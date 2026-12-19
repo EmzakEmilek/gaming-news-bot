@@ -1,32 +1,5 @@
 [
   {
-    "story": "Sony potvrdilo, že zo služby PS Plus Extra odídu v januári 2027 šesť hier; zoznam odstránených titulov je oficiálne známy.",
-    "links": [
-      "https://www.pushsquare.com/news/2026/12/6-ps-plus-extra-game-removals-for-january-2027-confirmed",
-      "https://indian-tv.cz/clanek/playstation-plus-v-lednu-prijde-minimalne-o-sest-her-b0cc83"
-    ],
-    "at": "2026-12-16T10:36:07.758074+00:00"
-  },
-  {
-    "story": "Until Dawn 2 nebude mať grafické nastavenia a pobeží iba v 30 fps na základnom PS5 aj na PS5 Pro.",
-    "links": [
-      "https://www.ign.com/articles/until-dawn-2-30fps-on-ps5-pro",
-      "https://indian-tv.cz/clanek/60-fps-u-hororove-hry-until-dawn-2-necekejte-t4u7re"
-    ],
-    "at": "2026-12-16T10:36:07.758074+00:00"
-  },
-  {
-    "story": "Zaklínač 4 odhalil nové detaily: Ciri sa vydá do Cintry aj zasneženého Koviru, hereckí predstavitelia hovoria o očakávaniach a CD Projekt hovorí, že je priskoro rozprávať o verzii pre Switch 2.",
-    "links": [
-      "https://kotaku.com/10-things-we-know-about-the-witcher-4-2001009383",
-      "https://games.tiscali.cz/tema/zaklinac-4-odkryl-karty-ciri-se-vyda-domu-do-cintry-i-do-zasnezeneho-koviru-s-prokletymi-vladari-827139",
-      "https://www.gamespot.com/videos/the-witcher-4-ciri-and-zayin-actors-talk-living-up-to-expectations/",
-      "https://www.gamespot.com/articles/the-witcher-4s-matthew-lewis-discusses-his-first-gaming-role-and-if-hes-team-triss-or-yennefer/",
-      "https://www.nintendolife.com/news/2026/12/cd-projekt-red-says-its-too-early-to-talk-about-the-witcher-4-on-switch-2"
-    ],
-    "at": "2026-12-16T10:36:07.758074+00:00"
-  },
-  {
     "story": "Steam spustil veľký zimný výpredaj: Kingdom Come 2, Cyberpunk 2077 a ďalšie hity sú za zlomok ceny.",
     "links": [
       "https://indian-tv.cz/clanek/na-steamu-odstartoval-velky-zimni-vyprodej-34518u",
@@ -36,5 +9,13 @@
       "https://kotaku.com/steams-big-holiday-winter-sale-features-a-ton-of-great-games-under-20-2001010420"
     ],
     "at": "2026-12-18T10:33:57.995720+00:00"
+  },
+  {
+    "story": "Epic Games stiahol z obchodu Palworld len 3 dni po vydaní a zrušil plánovaný crossover vo Fortnite, pretože si \"niečo pokazil\".",
+    "links": [
+      "https://www.pcgamer.com/software/platforms/we-messed-something-up-epic-says-as-it-removes-palworld-from-its-store-just-3-days-after-launch-and-cancels-a-planned-fortnite-crossover/",
+      "https://www.ign.com/articles/epic-games-pulls-palworld-from-its-store-and-cancels-fortnite-collab-because-we-messed-something-up"
+    ],
+    "at": "2026-12-19T10:33:47.424859+00:00"
   }
 ]
