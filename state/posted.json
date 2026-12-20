@@ -5281,5 +5281,41 @@
     ],
     "photo_url": "https://cdn.mos.cms.futurecdn.net/xE4qHnPRsmChr5v7Hgmd9n-1920-80.jpg",
     "photo_credit": "PC Gamer"
+  },
+  {
+    "date": "2026-12-20",
+    "slot": "vecer",
+    "at": "2026-12-20T17:33:48.809796+00:00",
+    "story": "Týždeň v správach 14. – 20. decembra",
+    "headline": "5 herných správ týždňa: EA a Savvy, remake BioShocku",
+    "links": [],
+    "sources": [
+      "Eurogamer",
+      "GamesIndustry.biz",
+      "Gamesite.sk",
+      "Hrej.cz",
+      "IGN",
+      "Indian-TV",
+      "PC Gamer",
+      "Pure Xbox",
+      "Push Square",
+      "Rock Paper Shotgun",
+      "Sector.sk",
+      "VGC",
+      "Zing.cz"
+    ],
+    "format": "carousel",
+    "category": "TÝŽDEŇ",
+    "rumor": false,
+    "media_id": "18662589958005083",
+    "permalink": "https://www.instagram.com/p/DhLcvr3m8GJ/",
+    "cost_usd": 0.0945,
+    "story_id": null,
+    "concept": "digest",
+    "key": "digest:2026-12-20",
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": null
   }
 ]
