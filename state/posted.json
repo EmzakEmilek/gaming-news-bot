@@ -5349,5 +5349,39 @@
     ],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "vecer",
+    "at": "2026-12-21T17:34:23.367365+00:00",
+    "story": "Servery mobilnej hry Destiny: Rising sa vypnú vo februári 2027, necelé tri roky po vydaní.",
+    "headline": "NetEase vypne servery mobilnej hry Destiny: Rising 21. februára 2027",
+    "links": [
+      "https://gamepress.cz/servery-destiny-rising-se-vypnou-v-unoru-2027/",
+      "https://kotaku.com/gacha-spin-off-destiny-rising-will-officially-go-offline-less-than-three-years-after-launching-2001011651",
+      "https://www.gamespot.com/articles/destiny-rising-is-shutting-down-less-than-two-years-after-launch/"
+    ],
+    "sources": [
+      "GameSpot",
+      "Gamepress.cz",
+      "Kotaku"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18070341677519349",
+    "permalink": "https://www.instagram.com/p/DhOBmyUlEWj/",
+    "cost_usd": 0.2079,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Destiny: Rising končí vo februári 2027",
+    "facts": [
+      "Servery Destiny: Rising sa vypnú 21. februára 2027",
+      "Nové účty a nákupy za peniaze sú od 20. decembra 2026 zablokované",
+      "Posledná sezóna Season of Afterglow štartuje 24. decembra"
+    ],
+    "photo_url": "https://gamepress.cz/wp-content/uploads/2026/12/destiny-rising-shut-1600x900.webp",
+    "photo_credit": "Gamepress.cz"
   }
 ]
