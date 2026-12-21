@@ -5317,5 +5317,37 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": null
+  },
+  {
+    "date": "2026-12-21",
+    "slot": "rano",
+    "at": "2026-12-21T10:34:02.986892+00:00",
+    "story": "Epic Games Store rozdáva zadarmo simulátor správcu cintorína Graveyard Keeper.",
+    "headline": "Epic Games Store rozdáva simulátor cintorína Graveyard Keeper",
+    "links": [
+      "https://doupe.zive.cz/graveyard-keeper-hra-zdarma-epic-games-store--202612",
+      "https://www.sector.sk/novinka/336246/epic-games-store-rozdava-graveyard-keeper-stredoveky-spravca-cintorina-ma-co-robit.htm"
+    ],
+    "sources": [
+      "Doupě.cz",
+      "Sector.sk"
+    ],
+    "format": "carousel",
+    "category": "ZDARMA",
+    "rumor": false,
+    "media_id": "18134415136895459",
+    "permalink": "https://www.instagram.com/p/DhNRf7WoL02/",
+    "cost_usd": 0.1392,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Graveyard Keeper zadarmo, len do 17:00",
+    "facts": [
+      "Graveyard Keeper je na Epic Games Store zadarmo",
+      "Aktivuj ju do 21. decembra do 17:00",
+      "Po aktivácii ti zostane v knižnici natrvalo"
+    ],
+    "photo_url": null,
+    "photo_credit": null
   }
 ]
