@@ -1,6 +1,14 @@
 # Prompty do Suna
 
-## Aktuálny prompt: basa a rytmus, hore voľno pre Kiksa
+## Presný prompt (Custom, Instrumental, Weirdness 20 %, Style Influence 85 %)
+
+Prompt písaný ako príbeh generoval náhodné veci, preto len žáner, tempo a nástroje. Exclude ostáva ten istý ako nižšie.
+
+```
+Minimal electro funk, instrumental loop, 105 BPM, A minor, 4/4. Round synth bass plays one short bouncy 2-bar riff, staccato, low register, repeated unchanged for the whole track. Dry punchy kick, tight snare on beats 2 and 4, soft closed hi-hats, light swing. Quiet muted synth chord stabs on the off-beat, low-mid register. Bass is the only melodic instrument. Full groove from the first beat, constant energy, dry close mix. Playful, sneaky, cheeky.
+```
+
+## Predošlý prompt: basa a rytmus, hore voľno pre Kiksa
 
 Staršie verzie nižšie pýtali melódiu, ktorú sa dá zapískať, a hudba potom pískala cez hlas.
 
