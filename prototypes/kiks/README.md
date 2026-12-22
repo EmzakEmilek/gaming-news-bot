@@ -6,13 +6,16 @@ Ukážky na posúdenie. Živý bot tento priečinok nepoužíva.
 - `kiks3.js`: postavička. Nálada mení oči, ústa a to, ako veľmi sa rozpadne.
 - `hlas.py`: hlas z 12 vymyslených slabík. Text určuje len dĺžku a melódiu, nie hlásky. Štýly `kiks`, `drobcek`, `textovka`.
 - `make3.py`: scenáre videí. Spustenie: `python3 make3.py v1 v2 hl`.
-- `make6.py` + `reel6.html`: aktuálne reely, Záznam (`z`, hook „Hej, susedka.“, mail bez prílohy) a Priznanie (`p`, hook „Hej, Adam.“, tlačiareň). Spustenie: `python3 make6.py z p`. Každý druh má stály hook a stály podklad, hooky kreslia `hookZ` a `hookP` v `kiks3.js`.
+- `make7.py` + `reel7.html`: aktuálne reely, Záznam (`z`, hook „Hej, susedka.“, mail bez prílohy) a Priznanie (`p`, hook „Hej, Adam.“, tlačiareň). Spustenie: `python3 make7.py z p`. Hooky kreslia `hookZ` a `hookP` v `kiks3.js`, koniec kreslí `zaver` v `reel7.html` a časuje `koniec` v `make7.py`.
+- `make6.py` + `reel6.html`: predošlá verzia s iným koncom.
 - `make5.py` + `reel5.html`: predošlá verzia tých istých reelov. Pointu v nej nebolo vidno, nepoužívať.
 - `posts5.html?n=z,p`: statický Záznam (ružový) a Priznanie (čierne).
 - Staršie pokusy: `make4.py` + `reel4.html`: formát Záznam (`r1`) a ukážka hookov so zvukovým podpisom (`hk`).
 - `vyrazy.html`: 16 výrazov. Kreslí ich funkcia `E(meno, t)` v `kiks3.js`, jeden zdroj pre reely aj posty.
 - `posts4.html?n=z1,z2,m`: statický Záznam (celý obrázok je Kiksovo telo), nočná verzia, Story k meninám.
 - `posts3.html?n=w1..w4,g,z,n,q,a`: statické posty, `mock3.html`: náhľad profilu (obrázky najprv vyrobí `shot.py`).
+
+Stály koniec oboch druhov: „Toto som spôsobil ja.“ / „Toto si spôsobil ty.“ / „Toto si spôsobila ty.“, potom 0,85 s ticha bez textu a hudby, potom „Zapisujem si.“, čiarka v zápisníku a úškrn (výraz `podfuk`). Posledný záber je vždy rovnaký, mení sa farba pozadia a nadpis v zápisníku.
 
 Pravidlá pre pointu (skilly joke-engineering a short-form-video, overené slepým testom):
 1. Jeden reel má jednu situáciu, jednu chybu a jednu pointu.
@@ -21,7 +24,7 @@ Pravidlá pre pointu (skilly joke-engineering a short-form-video, overené slep�
 4. Celá veta je na obrazovke naraz a ostane aspoň 1 s + 1/3 s na slovo (okrem hooku).
 5. Vtip, ktorý sa nedá nakresliť, ide do statického postu alebo do koša.
 
-Slepý test: snímky po 0,5 s dostane AI, ktorá Kiksa nepozná, a povie, čo sa stalo a kde je vtip. Keď pointu nepovie sama, reel sa prerába. Výsledok zrozumiteľnosti z 10: tlačiareň 4 → 9, mail 6 → 8.
+Slepý test: snímky po 0,5 s dostane AI, ktorá Kiksa nepozná, a povie, čo sa stalo a kde je vtip. Keď pointu nepovie sama, reel sa prerába. Zrozumiteľnosť z 10, stará a nová verzia: tlačiareň 4 až 5 a 8 až 9, mail 6 až 8 a 8. Čísla sú orientačné: časť hodnotiteľov videla aj zadanie. Hodnotiteľ má dostať len snímky, nič iné.
 
 Pravidlá pre vzhľad: jeden výraz má najviac jeden znak, ružový a s rovnakým rezom ako telo. Pozadie papier alebo atrament, jediná farba je ružová a patrí Kiksovi a jeho replikám. Čierny text = fakt alebo divák.
 Hlas je vlastný kód podľa pravidiel z verejných projektov ut-voice, r-babble a sfx-skill (všetky MIT), ich kód tu nie je.
