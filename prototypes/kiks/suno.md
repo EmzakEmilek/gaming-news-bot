@@ -38,6 +38,20 @@ The music plays under the whole video without stopping. Kiks talks over it in a 
 How you do it is up to you. Surprise me.
 ```
 
+Verzia na 1 000 znakov
+
+```
+I need background music for short funny Instagram videos, 10 to 16 seconds, so the best part must be there from the first second.
+
+They star Kiks, a tiny bug who lives in your phone, like a neighbour. He floats around, quietly watches what you do and writes it all down. He is cheeky, calm, a bit smug, and secretly wants to be noticed.
+
+The stories are everyday tech disasters: you forget the attachment twice, the printer jams the one time you need it. At the end Kiks says whose fault it was, smirks and says: "I'm writing that down."
+
+People should smile and send it to a friend. Later they should know it is Kiks from the music alone, like a TV theme. So give me one simple melody anyone can whistle after one listen.
+
+It plays under the whole video without stopping. Kiks talks over it in a high, mumbling cartoon voice, so leave him room. His world is digital, so make it electronic, but warm, playful and alive, as if made by someone with a sense of humour. No singing. The rest is up to you.
+```
+
 Krátka verzia do 500 znakov
 
 ```
