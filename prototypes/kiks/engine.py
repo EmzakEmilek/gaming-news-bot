@@ -35,7 +35,7 @@ def build(name, html, tl, snd, fx=(), mute=(9e9, 9e9), bpm=104, render=True, mus
     def put(b, at, y, g=1.0): a = max(0, int(at * SR)); e = min(len(b), a + len(y)); b[a:e] += y[:e - a] * g
     for at, y in snd: put(V, at, y, .8)
     for at, y, g in fx: put(X, at, y, g)
-    if mus: music(M, total, put, mute, bpm)
+    if mus: (mus if callable(mus) else music)(M, total, put, mute, bpm)
     duck = 1 - .5 * np.clip(np.convolve(np.abs(V), np.ones(4410) / 4410, 'same') / .1, 0, 1); y = np.tanh((V + X + M * .3 * duck) * 1.1)[:int(total * SR)] * .85
     with wave.open(name + '.wav', 'wb') as w: w.setparams((1, 2, SR, 0, 'NONE', '')); w.writeframes((y * 32767).astype('<i2').tobytes())
     pathlib.Path(name + '.tl.js').write_text('const TL=' + json.dumps(tl, ensure_ascii=False)); print(name, round(total, 2), 's', [(s['id'], round(s['start'], 2)) for s in tl['segs']], flush=True)

@@ -41,3 +41,15 @@ const VYR={
  zdravi:t=>[{mood:'smiech',m:'smirk',x:-26,rot:-3},hand(166,-46,{k:'dlan',r:Math.sin(t*8)*17,s:1.02})],
  spi:t=>{const p=(t%2.6)/2.6;return [{mood:'spi',y:16+Math.sin(t*1.3)*5,rot:7,sq:Math.sin(t*1.3)*.25},`<g opacity="${1-p}">${sym('zet',124+p*34,-112-p*56,.42+p*.4,7)}</g>`]}};
 const E=(n,t,o={})=>{const [k,z]=VYR[n](t);return `<g transform="translate(${o.x||0} ${o.y||0}) scale(${o.s||1})">${kiks({x:0,s:1,...k,y:(k.y||0)+Math.sin(t*2.5)*7})}${z}</g>`};
+
+// HOOKY: každý typ obsahu má jeden stály začiatok, mení sa len oslovenie. Kreslia sa do plochy 1080 x 1920, u = sekundy od začiatku.
+const _cx=document.createElement('canvas').getContext('2d'),fit=(s,w,mx)=>{_cx.font='900 100px Rubik';return Math.min(mx,w/(_cx.measureText(s).width/100-.03*s.length))};
+const _bk=(t,c=1.5)=>{t=Math.min(1,Math.max(0,t));return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
+const nap=(x,y,s,txt,c)=>`<text x="${x}" y="${y}" font-family="Rubik" font-size="${s.toFixed(1)}" font-weight="900" fill="${c}" letter-spacing="${(-s*.03).toFixed(1)}">${txt}</text>`;
+// Záznam: zaklope zvnútra na sklo ako sused
+function hookZ(kto,u,t,talk=null){const k=x=>x>0&&x<.15?Math.sin(x/.15*3.14):0,b=k(u-.02)+k(u-.26),s=fit(kto+'.',920,250);
+ return `<rect width="1080" height="1920" fill="${PAPER}"/>${nap(76,470,250,'Hej,',INK)}${nap(76,470+s*1.02,s,kto+'.',INK)}<g transform="translate(540 1300) scale(${1+b*.05}) rotate(${b*1.4}) translate(-540 -1300)">${kiks({x:540,y:1290+Math.sin(t*2.5)*9,s:2.75,mood:u>.5?'podfuk':'ok',look:[0,.1],talk,open:_b(t)})}</g>${hand(850,1690-b*95,{k:'prst',s:2.3+b*.5,r:-14,sd:1})}`}
+// Priznanie: meno dostane ten istý rez ako Kiks a on z neho vyskočí
+function hookP(meno,u,t,talk=null){const s=fit(meno+'.',930,400),y=520+s*.84,h=s*.72,q=Math.floor(u*14),on=u>.22,g=on&&u<.55,o=g?[1,2,3].map(i=>(_r(q*5+i*11)-.5)*230):on?[0,s*.065,0]:[0,0,0],e=[y-h-60,y-h*.66,y-h*.3,y+130];
+ const m=[0,1,2].map(i=>`<clipPath id="hp${++_u}"><rect x="-400" y="${e[i]}" width="1900" height="${e[i+1]-e[i]+.8}"/></clipPath><g transform="translate(${o[i].toFixed(1)} 0)"><g clip-path="url(#hp${_u})">${nap(76,y,s,meno+'.',on&&i===1?PINK:'#fff')}</g></g>`).join(''),p=_bk((u-.42)/.26,1.7);
+ return `<rect width="1080" height="1920" fill="${INK}"/>${nap(76,470,250,'Hej,','#fff')}${m}${u>.42?kiks({x:540,y:2250-(2250-1360)*p+Math.sin(t*2.5)*9,s:2.3,mood:'podfuk',look:u<.95?[0,-.9]:[0,0],talk,open:_b(t)}):''}`}
