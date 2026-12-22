@@ -6,7 +6,9 @@ Ukážky na posúdenie. Živý bot tento priečinok nepoužíva.
 - `kiks3.js`: postavička. Nálada mení oči, ústa a to, ako veľmi sa rozpadne.
 - `hlas.py`: hlas z 12 vymyslených slabík. Text určuje len dĺžku a melódiu, nie hlásky. Štýly `kiks`, `drobcek`, `textovka`.
 - `make3.py`: scenáre videí. Spustenie: `python3 make3.py v1 v2 hl`.
-- `make8.py` + `reel8.html`: aktuálne reely, Záznam (`z`, hook „Hej, susedka.“, príloha zabudnutá dvakrát) a Priznanie (`p`, hook „Hej, Adam.“, tlačiareň). Spustenie: `python3 make8.py z p`. Hooky kreslia `hookZ` a `hookP` v `kiks3.js`, vec v hooku sa pridáva v scéne `a`, koniec kreslí `zaver` v `reel8.html` a časuje `koniec` v `make8.py`.
+- `make9.py` + `reel9.html`: aktuálne reely, Záznam (`z`, hook „Hej, susedka.“, príloha zabudnutá dvakrát, Marek odpíše „Kde?“) a Priznanie (`p`, hook „Hej, Adam.“, tlačiareň). Spustenie: `python3 make9.py z p`. Hooky kreslia `hookZ` a `hookP` v `kiks3.js`, vec v hooku sa pridáva v scéne `a`, koniec kreslí `zaver` v `reel9.html` a časuje `koniec` v `make9.py`.
+- `posty.py`: texty prvých 20 postov (druh, formát, oslovenie, vec v hooku, dej, pointa, nadpis v zápisníku). Čakajú na schválenie.
+- `make8.py` + `reel8.html`: predošlá verzia bez Marekovej odpovede.
 - `make7.py` + `reel7.html`: predošlá verzia s dlhou pauzou pred pointou.
 - `make6.py` + `reel6.html`: predošlá verzia s iným koncom.
 - `make5.py` + `reel5.html`: predošlá verzia tých istých reelov. Pointu v nej nebolo vidno, nepoužívať.
@@ -27,7 +29,9 @@ Pravidlá pre pointu (skilly joke-engineering a short-form-video, overené slep�
 4. Celá veta je na obrazovke naraz a ostane aspoň 1 s + 1/3 s na slovo (okrem hooku a stáleho konca).
 5. Vtip, ktorý sa nedá nakresliť, ide do statického postu alebo do koša.
 
-Slepý test: snímky po 0,5 s dostane AI, ktorá Kiksa nepozná, a povie, čo sa stalo a kde je vtip. Keď pointu nepovie sama, reel sa prerába. Zrozumiteľnosť z 10, stará a nová verzia: tlačiareň 4 až 5 a 8 až 9, mail 6 až 8 a 7 až 8. Čísla sú orientačné: časť hodnotiteľov videla aj zadanie. Hodnotiteľ má dostať len snímky, nič iné.
+Slepý test: snímky po 0,5 s dostane AI, ktorá Kiksa nepozná, a povie, čo sa stalo a kde je vtip. Keď pointu nepovie sama, reel sa prerába. Zrozumiteľnosť z 10, stará a nová verzia: tlačiareň 6 až 7 a 8, mail 7 až 8 a 8. Vtipnosť: tlačiareň 5 a 6, mail 5 až 6 a 6. Hodnotiteľ dostane len snímky a otázky, preto sa test púšťa v prázdnom priečinku cez `claude -p` bez nastavení a histórie. Agent spustený z rozhovoru vidí aj zadanie a na test sa nehodí.
+
+Po chybe musí prísť reakcia, na ktorej vtip dopadne, najlepšie suchá veta od niekoho tretieho. Zápisník sa ukáže až v závere.
 
 Pravidlá pre vzhľad: jeden výraz má najviac jeden znak, ružový a s rovnakým rezom ako telo. Pozadie papier alebo atrament, jediná farba je ružová a patrí Kiksovi a jeho replikám. Čierny text = fakt alebo divák.
 Hlas je vlastný kód podľa pravidiel z verejných projektov ut-voice, r-babble a sfx-skill (všetky MIT), ich kód tu nie je.
