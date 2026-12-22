@@ -1,11 +1,13 @@
-# Kiks – prototyp, verzia 2
+# Kiks, prototyp v3
 
-Ukážka návrhu, nie súčasť bota. Nič odtiaľto sa nepublikuje. Prvá verzia (zelená postavička, hatlanina) je v histórii gitu.
+Digitálny bug: zaoblený štvorec s jedným posunutým rezom. Levituje, nemá nohy, ruka sa objaví, len keď ju potrebuje (najviac dve).
+Ukážky na posúdenie. Živý bot tento priečinok nepoužíva.
 
-- `rig2.js` – postavička ako kód: lienka so štvorcovými bodkami, 10 nálad
-- `posts2.html?n=n1` – statické formáty, `reel2.html` + `make2.py r1 r2 hl` – videá
-- `chirp.py` – zvuk bez slov (syntéza, bez nahrávok a TTS), `engine.py` – časová os, zvuková stopa a render
-- `ukazky/` – hotové výstupy
+- `kiks3.js`: postavička. Nálada mení oči, ústa a to, ako veľmi sa rozpadne.
+- `hlas.py`: hlas z 12 vymyslených slabík. Text určuje len dĺžku a melódiu, nie hlásky. Štýly `kiks`, `drobcek`, `textovka`.
+- `make3.py`: scenáre videí. Spustenie: `python3 make3.py v1 v2 hl`.
+- `posts3.html?n=w1..w4,g,z,n,q,a`: statické posty, `mock3.html`: náhľad profilu (obrázky najprv vyrobí `shot.py`).
 
-Render potrebuje Chrome, ffmpeg a `pip install playwright scipy numpy pillow`.
-Farby: jediná sýta farba je červená na Kiksovi, pozadia sú tlmené. Písma Dela Gothic One a Grandstander majú licenciu OFL (`fonts/`).
+Pravidlá: pozadie papier alebo atrament, jediná farba je ružová a patrí Kiksovi a jeho replikám. Čierny text = fakt alebo divák.
+Hlas je vlastný kód podľa pravidiel z verejných projektov ut-voice, r-babble a sfx-skill (všetky MIT), ich kód tu nie je.
+Font Rubik (OFL, licencia v `fonts/`).

@@ -1,7 +1,7 @@
 """Spoločný stroj: časová os z replík, zvuková stopa a render frame(t) do mp4."""
 import json, asyncio, pathlib, subprocess, tempfile, shutil, wave, sys, numpy as np
 from scipy.signal import butter, sosfilt
-from chirp import talk, SR
+from hlas import talk, SR
 rng = np.random.default_rng(5)
 def tone(f, d, k=6, h=(1, .4, .15)): x = np.arange(int(d * SR)) / SR; return sum(a * np.sin(2 * np.pi * f * (j + 1) * x) for j, a in enumerate(h)) * np.exp(-k * x) * np.minimum(1, x * 400)
 def noise(d, lo, hi, k): x = np.arange(int(d * SR)) / SR; return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), rng.normal(size=len(x))) * np.exp(-k * x)
@@ -10,14 +10,14 @@ def add(*ys):
     z = np.zeros(max(map(len, ys)))
     for q in ys: z[:len(q)] += q
     return z
-def timeline(S, style='bublinky'):
+def timeline(S, style='kiks'):
     """Každá scéna: say = text, ktorý je na obrazovke; ostatné kľúče idú do obrazu. Text drží aspoň 0,5 s + 0,3 s na slovo."""
     t, segs, lines, snd = 0.0, [], [], []
     for i, s in enumerate(S):
         st = t; lead = s.get('lead', .1)
         if s.get('say'):
             y, vis, wt, d = talk(s['say'].replace('*', ''), s['mood'], s.get('style', style), 11 + i); ws = s['say'].split()
-            lines.append(dict(seg=i, t0=st + lead, dur=d, vis=vis, wt=wt, words=[dict(t=w.lstrip('*').replace('_', '\u00a0'), hl=w[0] == '*') for w in ws])); snd.append((st + lead, y))
+            lines.append(dict(seg=i, t0=st + lead, dur=d, vis=[] if s.get('ticho') else vis, wt=wt, words=[dict(t=w.lstrip('*').replace('_', '\u00a0'), hl=w[0] == '*') for w in ws])); snd.append((st + lead, y * (0 if s.get('ticho') else 1)))
             s['said'] = lead + d; s['w'] = [lead + a for a in wt]; t = st + max(lead + d + s.get('tail', .4), .5 + .3 * len(ws))
         else: t = st + s['tail']
         segs.append({**{k: v for k, v in s.items()}, 'start': st, 'end': t})

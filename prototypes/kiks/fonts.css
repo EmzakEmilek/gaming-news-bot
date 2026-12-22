@@ -1,9 +1,0 @@
-@font-face{font-family:Dela;src:url(fonts/dela-gothic-one-latin-400-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC,U+2122}
-@font-face{font-family:Dela;src:url(fonts/dela-gothic-one-latin-ext-400-normal.woff2);unicode-range:U+0100-024F}
-@font-face{font-family:Grand;font-weight:600;src:url(fonts/grandstander-latin-600-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:Grand;font-weight:600;src:url(fonts/grandstander-latin-ext-600-normal.woff2);unicode-range:U+0100-024F}
-@font-face{font-family:Grand;font-weight:800;src:url(fonts/grandstander-latin-800-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:Grand;font-weight:800;src:url(fonts/grandstander-latin-ext-800-normal.woff2);unicode-range:U+0100-024F}
-@font-face{font-family:Grand;font-weight:900;src:url(fonts/grandstander-latin-900-normal.woff2);unicode-range:U+0000-00FF,U+2000-206F,U+20AC}
-@font-face{font-family:Grand;font-weight:900;src:url(fonts/grandstander-latin-ext-900-normal.woff2);unicode-range:U+0100-024F}
-*{box-sizing:border-box;margin:0;padding:0}
