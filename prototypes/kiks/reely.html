@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="rubik.css"><script src="kiks3.js"></script><script>const Q=new URLSearchParams(location.search),NAME=Q.get('n');document.write('<script src="'+NAME+'.tl.js"><\/script>')</script>
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Rubik}#w{position:absolute;inset:0;overflow:hidden;background:#F3F1F4}.d #w{background:#141114}svg{position:absolute;inset:0;font-family:Rubik}
+#cap{position:absolute;left:80px;right:80px;top:250px;display:flex;justify-content:center;font-weight:800;font-size:82px;line-height:1.1;letter-spacing:-.02em;color:#141114;text-align:center}#cap div{text-wrap:balance;transform-origin:50% 100%}#cap .k{background:#FF2EC4;border-radius:52px;padding:38px 52px 42px}#cap span{display:inline-block}#cap .hl{background:#141114;color:#FF2EC4;border-radius:22px;padding:6px 20px 10px;margin:-6px 0 -10px}</style>
+<div id="w"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="cap"></div></div>
+<script src="pomocky.js"></script><script src="kulisy.js"></script><script src="scenare.js"></script>
+<script>
+if(DARK)document.body.className='d';
+function frame(t){let i=TL.segs.findIndex(g=>t<g.end);if(i<0)i=TL.segs.length-1;const g=TL.segs[i],u=t-g.start;$('s').innerHTML=kresli(t,g,u);
+ const l=g.nocap?null:L.find(l=>l.seg===i);let c='';if(l){l.words.forEach((w,k)=>{const p=1;c+=`<span${w.hl?' class="hl"':''}>${w.t}</span> `});const k=!g.ticho,p=k?back((u-(g.lead??.1)+.1)/.2,1.2):1;c=`<div class="${k?'k':''}" style="transform:scale(${.86+.14*p});opacity:${k?cl((u-(g.lead??.1)+.1)/.06):1}">${c}</div>`}$('cap').innerHTML=c;$('cap').style.fontSize=(g.fs||82)+'px'}
+window.frame=frame;const q=Q.get('t');if(q)document.fonts.ready.then(()=>frame(+q));
+</script>
