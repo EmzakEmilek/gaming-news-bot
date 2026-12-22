@@ -1,5 +1,29 @@
 # Prompty do Suna
 
+## Aktuálny prompt: basa a rytmus, hore voľno pre Kiksa
+
+Staršie verzie nižšie pýtali melódiu, ktorú sa dá zapískať, a hudba potom pískala cez hlas.
+
+Style
+
+```
+Background music for short funny Instagram videos, 10 to 16 seconds. The groove is there from the first second and never stops.
+
+The star is Kiks, a tiny bug who lives in your phone like a neighbour. He watches your everyday tech disasters, the forgotten attachment, the jammed printer, and calmly writes them down. He is cheeky, a bit smug and never in a hurry.
+
+Kiks is the lead voice. He talks the whole time in a high mumbling cartoon voice, so the music is only the floor he walks on. Everything catchy happens down low: a bouncy, funny electronic bassline, short and simple, repeated until you nod your head and remember it. Above it only soft muted chords, dry crisp drums and small quiet clicks, like a phone tapping along. The middle and the top stay empty for him.
+
+Electronic, warm, playful, sneaky, a little lazy swing, about 105 BPM. Sounds like someone with a sense of humour made it at home. Same loop, same energy, same volume from start to end. Instrumental backing track.
+```
+
+Exclude
+
+```
+whistle, whistling, flute, lead melody, lead synth, solo, topline, high notes, bells, vocals, humming, vocal chops, talkbox, theremin, chiptune, arpeggio, strings, brass, piano, risers, drop, breakdown, intro, fade in
+```
+
+## Staršie verzie
+
 Zadanie z 22. 12. 2026: jedna živšia elektronická slučka so zapamätateľnou melódiou, hrá nonstop pod celým reelom a nebije sa s Kiksovým hlasom (ten má silu medzi 800 a 1 600 Hz, preto melódia nižšie a s krátkymi tónmi).
 
 ## Sounds, typ Loop (112 BPM, C major)
