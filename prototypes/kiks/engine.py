@@ -30,14 +30,20 @@ def music(b, total, put, mute=(9e9, 9e9), bpm=104, g=1):
         if bass[k % 16]: put(b, at, tone(bass[k % 16], .45, 6, (1, .3)), .5 * g)
         if mel[k % 16]: put(b, at, tone(mel[k % 16], .3, 13, (1, .05, 0, .12)), .22 * g)
         if k % 2: put(b, at, noise(.03, 5000, 10000, 110), .06 * g)
-def build(name, html, tl, snd, fx=(), mute=(9e9, 9e9), bpm=104, render=True, mus=1):
+def build(name, html, tl, snd, fx=(), mute=(9e9, 9e9), bpm=104, render=True, mus=1, song=None):
     total = tl['total']; N = int(total * SR) + SR // 2; V, X, M = np.zeros(N), np.zeros(N), np.zeros(N)
     def put(b, at, y, g=1.0): a = max(0, int(at * SR)); e = min(len(b), a + len(y)); b[a:e] += y[:e - a] * g
     for at, y in snd: put(V, at, y, .8)
     for at, y, g in fx: put(X, at, y, g)
     if mus: (mus if callable(mus) else music)(M, total, put, mute, bpm)
     duck = 1 - .5 * np.clip(np.convolve(np.abs(V), np.ones(4410) / 4410, 'same') / .1, 0, 1); y = np.tanh((V + X + M * .3 * duck) * 1.1)[:int(total * SR)] * .85
-    with wave.open(name + '.wav', 'wb') as w: w.setparams((1, 2, SR, 0, 'NONE', '')); w.writeframes((y * 32767).astype('<i2').tobytes())
+    af = 'loudnorm=I=-15:TP=-1.5:LRA=9'
+    if song is not None:  # hotová skladba v stereu: pod hlasom stíšená, celok zosilnený rovnomerne, aby ticho ostalo tichom
+        n = int(total * SR); env = np.convolve(np.abs(V[:n]), np.ones(3528) / 3528, 'same'); dk = 1 - .42 * np.clip(env / .06, 0, 1); vx = (V + X)[:n, None]; mm = song[:n] * dk[:, None]; y = vx + mm
+        for nm, a in (('hlas', V[:n, None]), ('zvuky', X[:n, None]), ('hudba', mm)): np.save(f'{name}_{nm}.npy', a.astype('f4'))
+        raw = (np.clip(y / 4, -1, 1) * 32767).astype('<i2').tobytes(); o = subprocess.run(['ffmpeg', '-hide_banner', '-f', 's16le', '-ar', str(SR), '-ac', '2', '-i', '-', '-af', 'ebur128', '-f', 'null', '-'], input=raw, capture_output=True).stderr.decode(); I = float(o[o.rindex('I:') + 2:].split()[0]) + 12.04
+        k = 10 ** ((-15 - I) / 20); y = y * k; af = 'alimiter=limit=0.82:attack=2:release=60:level=disabled'; y = np.clip(y / 2, -1, 1); af = 'volume=2,' + af; print(name, 'hlasitosť pred úpravou', round(I, 1), 'zisk', round(20 * np.log10(k), 1), 'dB')
+    with wave.open(name + '.wav', 'wb') as w: w.setparams((1 if song is None else 2, 2, SR, 0, 'NONE', '')); w.writeframes((y * 32767).astype('<i2').tobytes())
     pathlib.Path(name + '.tl.js').write_text('const TL=' + json.dumps(tl, ensure_ascii=False)); print(name, round(total, 2), 's', [(s['id'], round(s['start'], 2)) for s in tl['segs']], flush=True)
     if not render: return
     from playwright.async_api import async_playwright
@@ -50,4 +56,4 @@ def build(name, html, tl, snd, fx=(), mute=(9e9, 9e9), bpm=104, render=True, mus
                 for f in range(k, F, n): await pg.evaluate(f'frame({f / 30})'); await pg.screenshot(path=str(d / f'{f:04d}.jpg'), type='jpeg', quality=90)
             await asyncio.gather(*[w(k, 4) for k in range(4)]); await b.close()
     asyncio.run(go())
-    subprocess.run(f'ffmpeg -loglevel error -y -framerate 30 -i {d}/%04d.jpg -i {name}.wav -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -af loudnorm=I=-15:TP=-1.5:LRA=9 -ar 44100 -c:a aac -b:a 160k -shortest -movflags +faststart {name}.mp4', shell=True, check=True); shutil.rmtree(d)
+    subprocess.run(f'ffmpeg -loglevel error -y -framerate 30 -i {d}/%04d.jpg -i {name}.wav -c:v libx264 -preset veryfast -crf 19 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -af {af} -ar 44100 -c:a aac -b:a 160k -shortest -movflags +faststart {name}.mp4', shell=True, check=True); shutil.rmtree(d)
