@@ -18,7 +18,7 @@ def timeline(S, style='kiks'):
         if s.get('say'):
             y, vis, wt, d = talk(s['say'].replace('*', ''), s['mood'], s.get('style', style), 11 + i); ws = s['say'].split()
             lines.append(dict(seg=i, t0=st + lead, dur=d, vis=[] if s.get('ticho') else vis, wt=wt, words=[dict(t=w.lstrip('*').replace('_', '\u00a0'), hl=w[0] == '*') for w in ws])); snd.append((st + lead, y * (0 if s.get('ticho') else 1)))
-            s['said'] = lead + d; s['w'] = [lead + a for a in wt]; t = st + max(lead + d + s.get('tail', .4), .5 + .3 * len(ws))
+            s['said'] = lead + d; s['w'] = [lead + a for a in wt]; t = st + max(lead + d + s.get('tail', .4), s.get('min', .5 + .3 * len(ws)))
         else: t = st + s['tail']
         segs.append({**{k: v for k, v in s.items()}, 'start': st, 'end': t})
     return dict(segs=segs, lines=lines, total=t), snd
