@@ -5383,5 +5383,41 @@
     ],
     "photo_url": "https://gamepress.cz/wp-content/uploads/2026/12/destiny-rising-shut-1600x900.webp",
     "photo_credit": "Gamepress.cz"
+  },
+  {
+    "date": "2026-12-22",
+    "slot": "rano",
+    "at": "2026-12-22T10:33:59.828249+00:00",
+    "story": "Id Software potvrdil, že krátko zvažoval nový Perfect Dark, no šéf štúdia zároveň vyvrátil reči o Fallout FPS.",
+    "headline": "Šéf id Software potvrdil pre IGN koncepty k Perfect Dark",
+    "links": [
+      "https://kotaku.com/doom-maker-id-software-confirms-it-explored-making-a-perfect-dark-reboot-2001011804",
+      "https://www.eurogamer.net/doom-studio-head-fallout-fps-perfect-dark",
+      "https://www.ign.com/articles/doom-devs-did-indeed-briefly-explore-a-perfect-dark-game-idea",
+      "https://gamesite.zoznam.sk/koniec-destiny-rising-pokracovanie-007-first-light-mimo-filmoveho-univerza-a-id-software-bez-fallout-fps-quest-log-123/"
+    ],
+    "sources": [
+      "Eurogamer",
+      "Gamesite.sk",
+      "IGN",
+      "Kotaku"
+    ],
+    "format": "carousel",
+    "category": "OZNÁMENIE",
+    "rumor": false,
+    "media_id": "18086767082758693",
+    "permalink": "https://www.instagram.com/p/DhP2Sh_Ic7m/",
+    "cost_usd": 0.1606,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Id Software chvíľu skúmal Perfect Dark",
+    "facts": [
+      "Id Software skúmal Perfect Dark len ako koncepty",
+      "Nápad na hru mal dlhodobo režisér Hugo Martin",
+      "Strieľačka z Falloutu od id Software nevzniká"
+    ],
+    "photo_url": "https://kotaku.com/app/uploads/2025/09/Perfect-Dark.jpg",
+    "photo_credit": "Kotaku"
   }
 ]
