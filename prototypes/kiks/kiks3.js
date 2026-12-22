@@ -47,7 +47,7 @@ const _cx=document.createElement('canvas').getContext('2d'),fit=(s,w,mx)=>{_cx.f
 const _bk=(t,c=1.5)=>{t=Math.min(1,Math.max(0,t));return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 const nap=(x,y,s,txt,c)=>`<text x="${x}" y="${y}" font-family="Rubik" font-size="${s.toFixed(1)}" font-weight="900" fill="${c}" letter-spacing="${(-s*.03).toFixed(1)}">${txt}</text>`;
 // Záznam: zaklope zvnútra na sklo ako sused
-function hookZ(kto,u,t,talk=null){const k=x=>x>0&&x<.15?Math.sin(x/.15*3.14):0,b=k(u-.02)+k(u-.26),s=fit(kto+'.',920,250);
+function hookZ(kto,u,t,talk=null){const k=x=>x>0&&x<.15?Math.sin(x/.15*3.14):0,b=window.KLOP?window.KLOP.reduce((a,x)=>Math.max(a,1-Math.abs(u-x-.01)/.05),0):k(u-.02)+k(u-.26),s=fit(kto+'.',920,250);
  return `<rect width="1080" height="1920" fill="${PAPER}"/>${nap(76,470,250,'Hej,',INK)}${nap(76,470+s*1.02,s,kto+'.',INK)}<g transform="translate(540 1300) scale(${1+b*.05}) rotate(${b*1.4}) translate(-540 -1300)">${kiks({x:540,y:1290+Math.sin(t*2.5)*9,s:2.75,mood:u>.5?'podfuk':'ok',look:[0,.1],talk,open:_b(t)})}</g>${hand(850,1690-b*95,{k:'prst',s:2.3+b*.5,r:-14,sd:1})}`}
 // Priznanie: meno dostane ten istý rez ako Kiks a on z neho vyskočí
 function hookP(meno,u,t,talk=null){const s=fit(meno+'.',930,400),y=520+s*.84,h=s*.72,q=Math.floor(u*14),on=u>.22,g=on&&u<.55,o=g?[1,2,3].map(i=>(_r(q*5+i*11)-.5)*230):on?[0,s*.065,0]:[0,0,0],e=[y-h-60,y-h*.66,y-h*.3,y+130];
