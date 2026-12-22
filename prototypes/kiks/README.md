@@ -6,8 +6,9 @@ Ukážky na posúdenie. Živý bot tento priečinok nepoužíva.
 - `kiks3.js`: postavička. Nálada mení oči, ústa a to, ako veľmi sa rozpadne.
 - `hlas.py`: hlas z 12 vymyslených slabík. Text určuje len dĺžku a melódiu, nie hlásky. Štýly `kiks`, `drobcek`, `textovka`.
 - `make3.py`: scenáre videí. Spustenie: `python3 make3.py v1 v2 hl`.
+- `hudba.py`: tri náčrty Kiksovej hudby (A Takmer správne, B Zvuky mobilu, C Čakacia linka), každý v čistej podobe pre Záznam a pokazenej pre Priznanie, a záverečný podpis zlý tón, ticho, správny tón. `python3 make10.py C z p` ich primieša do reelov z `make9.py`. Čaká sa na výber smeru, potom príde skladba zo Suna. Ukážky: `ukazky/25-hudba-1.mp4` (C), `-2` (A), `-3` (B).
 - `make9.py` + `reel9.html`: aktuálne reely, Záznam (`z`, hook „Hej, susedka.“, príloha zabudnutá dvakrát, Marek odpíše „Kde?“) a Priznanie (`p`, hook „Hej, Adam.“, tlačiareň). Spustenie: `python3 make9.py z p`. Hooky kreslia `hookZ` a `hookP` v `kiks3.js`, vec v hooku sa pridáva v scéne `a`, koniec kreslí `zaver` v `reel9.html` a časuje `koniec` v `make9.py`.
-- `posty.py`: texty prvých 20 postov (druh, formát, oslovenie, vec v hooku, dej, pointa, nadpis v zápisníku). Čakajú na schválenie.
+- `posty.py`: texty prvých 20 postov (druh, formát, oslovenie, vec v hooku, dej, pointa, nadpis v zápisníku). Schválené 22. 12. 2026.
 - `make8.py` + `reel8.html`: predošlá verzia bez Marekovej odpovede.
 - `make7.py` + `reel7.html`: predošlá verzia s dlhou pauzou pred pointou.
 - `make6.py` + `reel6.html`: predošlá verzia s iným koncom.
