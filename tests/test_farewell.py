@@ -49,9 +49,12 @@ def run(monkeypatch):
     return _run
 
 
-def test_due_from_evening_slot(cfg):
-    assert not farewell.is_due(cfg, "2026-12-22", "vecer") and not farewell.is_due(cfg, "2026-12-23", "rano")
-    assert farewell.is_due(cfg, "2026-12-23", "vecer") and farewell.is_due(cfg, "2026-12-24", "rano")
+def test_due_from_configured_slot(cfg):
+    assert not farewell.is_due(cfg, "2026-12-22", "vecer")
+    for day, slot in (("2026-12-23", "rano"), ("2026-12-23", "vecer"), ("2026-12-24", "rano")):
+        assert farewell.is_due(cfg, day, slot)
+    evening = {"farewell": {**cfg["farewell"], "slot": "vecer"}}
+    assert not farewell.is_due(evening, "2026-12-23", "rano") and farewell.is_due(evening, "2026-12-23", "vecer")
     assert not farewell.is_due({}, "2027-01-01", "rano")
 
 
@@ -63,8 +66,9 @@ def test_config_is_ready(cfg):
 
 
 def test_published_once_and_no_news_after(run):
-    assert run(23, 11) > 0                      # ráno ešte bežné správy
-    assert run(23, 18) == 0 and len(FakeIG.published) == 1
+    assert run(22, 18) > 0                      # deň predtým ešte bežné správy
+    save_state("posted", [{"date": "2026-12-23", "slot": "rano", "at": "2026-12-23T10:34:00+00:00", "story": "s"}])
+    assert run(23, 12) == 0 and len(FakeIG.published) == 1
     urls, caption, alts = FakeIG.published[0]
     assert urls == ["https://x/rozlucka.jpg"] and "ďakujeme" in caption and len(alts) == 1
     assert load_state("posted", [])[-1]["concept"] == "farewell"
