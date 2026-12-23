@@ -4,3 +4,6 @@ __pycache__/
 .env
 .venv/
 state/*.tmp
+kiks/suno/
+kiks/tmp/
+kiks/.render.lock

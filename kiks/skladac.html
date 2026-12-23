@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><link rel="stylesheet" href="rubik.css"><script src="kiks5.js"></script>
+<script>const Q=new URLSearchParams(location.search),NAME=Q.get('n');document.write(NAME?'<script src="'+NAME+(Q.get('v')||'')+'.tl.js"><\/script>':'<script>var TL='+JSON.stringify({druh:Q.get('d')||'z',meno:'sused',nazov:'Skúška',n:5,m:1,lines:[],segs:[],scenar:null}).replace(/</g,'\\u003c')+'<\/script>')</script>
+<style>body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Rubik}#w{position:absolute;inset:0;overflow:hidden;background:#F3F1F4}.d #w{background:#141114}svg{position:absolute;inset:0;font-family:Rubik}
+#cap{position:absolute;left:80px;right:80px;top:250px;display:flex;justify-content:center;font-weight:800;font-size:82px;line-height:1.1;letter-spacing:-.02em;word-spacing:.06em;color:#141114;text-align:center}#cap div{text-wrap:balance;transform-origin:50% 100%}#cap .k{background:#FF2EC4;border-radius:52px;padding:38px 52px 42px}#cap span{display:inline-block}#cap .hl{background:#141114;color:#FF2EC4;border-radius:22px;padding:6px 20px 10px;margin:-6px 0 -10px}</style>
+<div id="w"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="cap"></div></div>
+<script src="pomocky.js"></script><script src="kulisy.js"></script><script src="zaklad.js"></script><script src="skladac.js"></script><script src="skladac_predmety.js"></script><script src="skladac_mobil.js"></script><script src="skladac_svet.js"></script><script src="skladac_obrazok.js"></script>
+<script>
+// ?n=meno číta meno.tl.js (video, pri kratšom konci s príponou v &v=), ?d=z|p je prázdna stránka na skúšanie kulís. &o=1 je obrázok 1080 x 1350.
+if(DARK)document.body.className='d';if((TL.scenar||{}).rod==='z')LUDIA.ja={v:'drdol'}; // oslovená susedka nemá mužský účes
+if(Q.get('o')){document.body.style.height='1350px';$('s').setAttribute('height',1350);$('s').setAttribute('viewBox','0 0 1080 1350')}
+const PISMA=Promise.all([400,600,700,800,900].flatMap(w=>[document.fonts.load(w+' 100px Rubik','abc'),document.fonts.load(w+' 100px Rubik','ľšč')])).then(()=>_mem.clear());
+const _tit={};
+// titulok: najviac dva riadky, dlhé slová písmo zmenšia
+function titulok(slova,u,lead,fs=82){const html=slova.map(w=>`<span${w.hl?' class="hl"':''}>${esc(w.t)}</span> `).join(''),c=$('cap'),p=back((u-lead+.1)/.2,1.2),k=fs+html;
+ if(!_tit[k]){let f=fs;c.innerHTML=`<div class="k">${html}</div>`;for(;f>48;f-=3){c.style.fontSize=f+'px';const e=c.firstChild;if(e.offsetHeight<=f*2.2+90&&e.scrollWidth<=e.clientWidth+1&&e.offsetWidth<=920)break}if(document.fonts.check('900 20px Rubik'))_tit[k]=f;fs=f}else fs=_tit[k];
+ c.style.fontSize=fs+'px';c.innerHTML=`<div class="k" style="transform:scale(${.86+.14*p});opacity:${cl((u-lead+.1)/.06)}">${html}</div>`}
+const _slova=s=>s.split(' ').map(w=>({t:w.replace(/^\*/,'').replace(/~/g,'\u00a0'),hl:w[0]==='*'}));
+function frame(t){if(TL.scenar.format==='obrazok'){$('s').innerHTML=obrazok(TL.scenar);return}
+ let i=TL.segs.findIndex(g=>t<g.end);if(i<0)i=TL.segs.length-1;const g=TL.segs[i],u=t-g.start;$('s').innerHTML=kresli(t,g,u);
+ const l=g.nocap?null:L.find(l=>l.seg===i);if(!l){$('cap').innerHTML='';return}titulok(g.tit?_slova(g.tit):l.words,u,g.lead??.1,g.fs||82)}
+// skúška jednej kulisy bez časovej osi: s = pripravená kulisa, kde = vec | scena | obrazok
+function skusKulisu(s,u,kde,meno='sused'){TL.meno=meno;const P=`<rect width="1080" height="1920" fill="${BG}"/>`;
+ $('s').innerHTML=kde==='vec'?uvod(meno,.9,u,`<g id="kul">${GG(0,0,.94,0,kulisa(s,.6+u,u,'vec').h)}</g>`):P+scena(s,u,u);
+ if(s.titulok&&kde==='scena')titulok(_slova(s.titulok),u,.1);else $('cap').innerHTML=''}
+window.frame=frame;
+// kontrola po nakreslení: čo pretieklo, čo sa prekrýva, čo je primalé. Vráti zoznam viet.
+function meraj(koniec=true){const out=[],R=e=>e.getBoundingClientRect(),obr=TL.scenar&&TL.scenar.format==='obrazok',vid=e=>{for(let x=e;x&&x.id!=='s';x=x.parentNode)if(x.getAttribute&&x.getAttribute('opacity')!==null&&+x.getAttribute('opacity')<.2)return false;const r=R(e);return r.width>1&&r.right>0&&r.left<1080},sk=s=>s.length>30?s.slice(0,30)+'…':s;
+ if($('s').innerHTML.includes('NaN')||$('s').innerHTML.includes('undefined'))out.push('v kresbe je NaN alebo undefined');
+ document.querySelectorAll('#s g.txt').forEach(g=>{const [x,y,w,h]=g.dataset.b.split(',').map(Number),m=g.getScreenCTM(),Q=[[x,y],[x+w,y],[x,y+h],[x+w,y+h]].map(([a,b])=>[m.a*a+m.c*b+m.e,m.b*a+m.d*b+m.f]),X=Q.map(q=>q[0]),Y=Q.map(q=>q[1]),l=Math.min(...X)-8,r=Math.max(...X)+8,t=Math.min(...Y)-16,b=Math.max(...Y)+16;
+  g.querySelectorAll('text').forEach(e=>{const q=R(e),hr=q.height*.18;if(q.left<l||q.right>r||q.top+hr<t||q.bottom-hr>b)out.push('text „'+sk(e.textContent)+'“ pretiekol zo svojho miesta')})});
+ const T=[...document.querySelectorAll('#s text')].filter(vid).filter(e=>e.textContent!=='z'),C=$('cap').firstElementChild,cb=C?R(C).bottom:0,dol=obr?1335:1625;
+ T.forEach(e=>{const q=R(e),hr=q.height*.2,f=parseFloat(e.getAttribute('font-size'))*Math.hypot(e.getScreenCTM().a,e.getScreenCTM().b);if(koniec&&(q.left<30||q.right>1050||q.top+hr<40||q.bottom-hr>dol))out.push('text „'+sk(e.textContent)+'“ je mimo obrazu');if(C&&e.closest('#kul')&&q.top+hr<cb-4)out.push('text „'+sk(e.textContent)+'“ zasahuje do titulku');if(koniec&&f<(obr?36:43)&&e.textContent.trim().length>1)out.push('text „'+sk(e.textContent)+'“ je primalý ('+Math.round(f)+' px)')});
+ if(koniec)for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=R(T[i]),b=R(T[j]),s=q=>[q.left,q.right,q.top+q.height*.24,q.bottom-q.height*.24],A=s(a),B=s(b),w=Math.min(A[1],B[1])-Math.max(A[0],B[0]),h=Math.min(A[3],B[3])-Math.max(A[2],B[2]);if(w>6&&h>6)out.push('texty „'+sk(T[i].textContent)+'“ a „'+sk(T[j].textContent)+'“ sa prekrývajú')}
+ return out}
+</script>
