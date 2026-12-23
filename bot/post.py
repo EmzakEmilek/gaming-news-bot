@@ -15,7 +15,7 @@ import shutil
 
 from datetime import datetime, timedelta
 
-from . import concepts
+from . import concepts, farewell
 from .collect import collect
 from .common import OUT_DIR, load_config, load_state, log, notify, now_local, now_utc, save_state
 from .editor import BudgetExceeded, make_post
@@ -223,6 +223,9 @@ def main() -> None:
         log.info("Plánovaný beh GitHubu mimo okna slotu (oneskorený), nič nerobím.")
         return
     posted: list[dict] = load_state("posted", [])
+    if farewell.is_due(cfg, today, slot):  # profil končí: rozlúčka a potom už nič, ani s --force
+        farewell.run(cfg, today, slot, posted, args.dry_run)
+        return
     if not args.dry_run and not args.force and any(p["date"] == today and p["slot"] == slot for p in posted):
         log.info("Slot %s %s už je postnutý, končím.", today, slot)
         return

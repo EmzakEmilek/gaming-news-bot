@@ -136,6 +136,7 @@ Claude API kľúč musí byť vytvorený vo workspace (Console → Workspaces �
 ## Ovládanie
 
 - **Vypnúť všetko:** `enabled: false` v `config.yaml`.
+- **Rozlúčka:** `farewell` v `config.yaml`. Od zadaného dňa a slotu bot zverejní len rozlúčkový post a potom už nič.
 - **Vypnúť len komentáre:** `comments.enabled: false`.
 - **Bez automatických odpovedí:** `comments.auto_reply: false` (predvolené). Bot neodpovedá, komentáre ti pošle na Discord aj s návrhom odpovede, spam skrýva ďalej.
 - **Iné časy:** `posting.slot_times` v `config.yaml` a časy v cron-job.org. Záložný `cron` v `.github/workflows/post.yml`
