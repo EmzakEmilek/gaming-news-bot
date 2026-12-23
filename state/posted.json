@@ -5441,5 +5441,43 @@
     "facts": [],
     "photo_url": null,
     "photo_credit": "Steam"
+  },
+  {
+    "date": "2026-12-23",
+    "slot": "rano",
+    "at": "2026-12-23T10:34:41.948686+00:00",
+    "story": "Prvý trailer na hraný film The Legend of Zelda je vonku: ukazuje Linka, Zeldu aj Ganondorfa, fanúšikovia ho preberajú a Miyamoto vzdal poctu hercovi Samovi Neillovi.",
+    "headline": "Nintendo ukázalo prvý trailer hraného filmu The Legend of Zelda",
+    "links": [
+      "https://gamepress.cz/film-the-legend-of-zelda-se-predstavuje-v-prvnim-traileru/",
+      "https://doupe.zive.cz/zelda-ve-filmu-micha-vse-co-jsme-si-zamilovali-ve-hrach-kouknete-na-prvni-poradny-trailer",
+      "https://zing.cz/article/live-action-the-legend-of-zelda-ma-prvni-trailer",
+      "https://www.idnes.cz/hry/novinky/the-legend-of-zelda-film-prvni-trailer-ukazka.A261222_174809_bw-novinky_oz#utm_source=rss&utm_medium=feed&utm_campaign=bonusweb&utm_content=main",
+      "https://www.eurogamer.net/legend-of-zelda-movie-trailer-nintendo-direct-sam-neill"
+    ],
+    "sources": [
+      "Bonusweb",
+      "Doupě.cz",
+      "Eurogamer",
+      "Gamepress.cz",
+      "Zing.cz"
+    ],
+    "format": "carousel",
+    "category": "TRAILER",
+    "rumor": false,
+    "media_id": "18119043889869191",
+    "permalink": "https://www.instagram.com/p/DhSbKo4G-OK/",
+    "cost_usd": 0.194,
+    "story_id": null,
+    "concept": "news",
+    "key": null,
+    "hook": "Hraná Zelda má prvý trailer",
+    "facts": [
+      "V traileri vidno Linka, Zeldu aj Ganondorfa",
+      "Film berie prvky z viacerých hier série",
+      "Film režíruje Wes Ball"
+    ],
+    "photo_url": "https://gamepress.cz/wp-content/uploads/2026/04/Zelda-composer.webp",
+    "photo_credit": "Gamepress.cz"
   }
 ]
