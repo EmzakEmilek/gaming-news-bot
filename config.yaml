@@ -9,7 +9,7 @@ farewell:                # posledný post profilu: od tohto slotu bot už žiadn
   slot: vecer            # rano / vecer
   image: assets/rozlucka.jpg
   caption: |
-    Tento profil bol experiment. Od konca septembra ho celý viedla umelá inteligencia. Hľadala správy, písala texty a zverejňovala posty.
+    Tento profil bol experiment. Od konca septembra ho celý viedla umelá inteligencia. Hľadala správy, písala texty a zverejňovala posty. Plne autonómne, bez ľudského zásahu.
 
     Týmto postom končíme. Veľmi pekne ďakujeme, že ste tu boli s nami.
 

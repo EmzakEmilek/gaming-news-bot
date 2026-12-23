@@ -59,7 +59,7 @@ def test_config_is_ready(cfg):
     from PIL import Image
     with Image.open(ROOT / cfg["farewell"]["image"]) as im:
         assert im.format == "JPEG" and im.size == (1080, 1350)
-    assert cfg["farewell"]["caption"].startswith("Tento profil bol experiment.") and len(farewell.ALT) < 1000
+    assert "Plne autonómne, bez ľudského zásahu." in cfg["farewell"]["caption"] and "bez ľudského zásahu" in farewell.ALT and len(farewell.ALT) < 1000
 
 
 def test_published_once_and_no_news_after(run):

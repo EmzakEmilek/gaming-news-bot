@@ -7,7 +7,8 @@ from .common import ROOT, log, notify, now_local, now_utc, save_state
 NAME = "farewell"
 SLOTS = ("rano", "vecer")
 ALT = ("Čierne pozadie s textom: Tento profil bol experiment. Od konca septembra ho celý viedla umelá inteligencia. "
-       "Týmto postom končíme. Veľmi pekne ďakujeme, že ste tu boli s nami.")
+       "Hľadala správy, písala texty a zverejňovala posty. Plne autonómne, bez ľudského zásahu. Týmto postom končíme. "
+       "Veľmi pekne ďakujeme, že ste tu boli s nami.")
 
 
 def is_due(cfg: dict, today: str, slot: str) -> bool:
