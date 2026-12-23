@@ -4,6 +4,15 @@
 
 enabled: true            # vypínač: false = bot nič nepostne ani neodpovie
 
+farewell:                # posledný post profilu: od tohto slotu bot už žiadne správy nerobí, zverejní len rozlúčku
+  date: "2026-12-23"
+  slot: vecer            # rano / vecer
+  image: assets/rozlucka.jpg
+  caption: |
+    Tento profil bol experiment. Od konca septembra ho celý viedla umelá inteligencia. Hľadala správy, písala texty a zverejňovala posty.
+
+    Týmto postom končíme. Veľmi pekne ďakujeme, že ste tu boli s nami.
+
 brand:
   name: "EMZO DAILY"     # meno na vizuáloch
   handle: "@emzo.daily"  # IG handle na vizuáloch a v CTA
