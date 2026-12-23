@@ -9,17 +9,23 @@ import skladac_katalog as sk
 import skladac_scenar as sc
 
 sk.nacitaj()
-UVOD, KONIEC, PO = 1.2, 1.5, .56                      # to isté, čo vyroba.py: úvod, zápisník, dozvuk hudby
+KONIEC, PO = 2.1, .56                                 # to isté, čo vyroba.py: zápisník, dozvuk hudby
 KONIEC_KRATKY = 1.15                                  # zápisník pri koniec = kratky, tiež ako vo vyroba.py
 FRAZA = 1.1435                                        # krok hudby, dve doby
-HUDBA = [9.165 + FRAZA * k for k in range(-1, 4)]     # dĺžky, na ktoré sa dá skrátiť alebo predĺžiť hudba
-NAJMENEJ, NAJVIAC = 9.0, 13.0                         # dĺžka reelu v sekundách
+HUDBA = [9.165 + FRAZA * k for k in range(-1, 5)]     # dĺžky, na ktoré sa dá skrátiť alebo predĺžiť hudba
+NAJMENEJ, NAJVIAC = 11.7, 15.3                       # dĺžka reelu v sekundách
 RYCHLO, POMALY = .66, 1.3                             # ako veľmi sa smie scéna zrýchliť a spomaliť
-NAJMENEJ_KRATKY = 7.45                                # pri kratšom konci je reel o krok hudby a kratší zápisník kratší
+NAJMENEJ_KRATKY = 9.6                                 # pri kratšom konci je reel o krok hudby a kratší zápisník kratší
+DLHY = 14.2                                           # dlhší reel sa berie, len keď by sa scény museli veľmi zrýchliť
 PRVA = 1.3                                            # prvá scéna („ako to malo byť“) netrvá dlhšie, ak v nej nie je nič nové na čítanie
 CELA = .22                                            # o koľko po začiatku pointy je veta celá na obraze (skladac.js: vyrok, nast)
 ZNAKY = re.compile(r"[^\sA-Za-z0-9À-ÖØ-öø-ž.,:;!?…'\"„“”‚‘’()\[\]%&+\-=/#@*€°×²_|$§]")
 NEVIDNO = ('kulisa', 'kiks', 'typ', 'ikona', 'akcia', 'stav', 'kto_pise')
+
+
+def citanie(uvod: str) -> float:
+    """Koľko stojí úvod, aby sa stihol prečítať. To isté, čo vyroba.py."""
+    return round(min(3.9, max(2.9, len(uvod) / 18.5)), 2)
 
 
 def rec(text: str, nalada: str = 'ok') -> float:
@@ -113,9 +119,9 @@ def chyby(s) -> list[str]:
 
 
 def pointa_stoji(p: dict) -> tuple[float, float]:
-    """(koľko má veta pointy stáť, najviac): od chvíle, keď je celá na obraze, po titulok „Toto som…“. Tam ostáva ďalej, dočíta sa aj pod ním."""
-    naj = 1.7 if len(p['text']) > 30 else 1.4
-    return min(naj, .9 + .13 * len(p['text'].split())), naj
+    """(koľko má veta pointy stáť, najviac): od chvíle, keď je celá na obraze, po titulok „To som bol ja.“. Tam ostáva ďalej, dočíta sa aj pod ním."""
+    naj = 2.6 if len(p['text']) > 30 else 2.3
+    return min(naj, 1.7 + .12 * len(p['text'].split())), naj
 
 
 def _strop_prvej(p: dict, vec: dict) -> float:
@@ -161,7 +167,7 @@ def medze(s: dict) -> tuple[float, float]:
 
 def rozvrh(s: dict) -> dict:
     """{'sceny': pripravené kulisy s dĺžkou d, 'pointa': dĺžka, 'stoji': koľko z nej veta stojí celá, 'celkom': sekundy, 'hudba': jej dĺžka, 'chyby': [...]}
-    Pri koniec = kratky odpadne veta „Toto som…“ a hudba sa o krok skráti, čas po vete teda nedostanú scény. Rovnako dlhá ostane, len keď by sa do kratšej scény nezmestili."""
+    Pri koniec = kratky odpadne veta „To som bol ja.“ a hudba sa o krok skráti, čas po vete teda nedostanú scény. Rovnako dlhá ostane, len keď by sa do kratšej scény nezmestili."""
     s = uprav(s)
     kratky = s.get('koniec') == sc.KRATKY
     doteraz = rozvrh({k: v for k, v in s.items() if k != 'koniec'}) if kratky else None
@@ -176,8 +182,9 @@ def rozvrh(s: dict) -> dict:
     kl = klucova(sceny)
     sceny[kl]['dole'] = max(sceny[kl]['dole'], 1.0)
     stoji, najviac = pointa_stoji(s['pointa'])
-    a = max(UVOD, .22 + rec(f"Hej, {s['meno']}.", 'podfuk'))
-    v = 0 if kratky else .27 + rec(sc.zaver(s).split('.')[0] + '.', 'kamen')
+    uvod = f"{sc.oslovenie(s)} {s['riadok']}"
+    a = max(citanie(uvod), .4 + rec(uvod, 'podfuk'))
+    v = 0 if kratky else .75 + rec(sc.zaver(s).split('.')[0] + '.', 'kamen')
     zapisnik, najmenej = KONIEC_KRATKY if kratky else KONIEC, medze(s)[0]
     spolu, moznosti = sum(p['ideal'] for p in sceny), []
     strop = s.get('najviac')  # voliteľné: reel má byť kratší, napríklad 10 sekúnd
@@ -190,8 +197,8 @@ def rozvrh(s: dict) -> dict:
         if r:
             d, navyse = r
             k, vp = ciel / spolu, min(navyse, najviac - stoji)
-            # scény sa radšej trochu spomalia, než zrýchlia; dlhšie než 10,5 s diváci nedopozerajú; keď je priveľa času, berie sa kratšia hudba
-            cena = abs(k - 1) * (1 if k > 1 else 1.5) + .2 * max(0, celkom - 10.5) + 10 * (navyse - vp)
+            # scény sa radšej trochu spomalia, než zrýchlia; dlhší než DLHY sa berie len z núdze; keď je priveľa času, berie sa kratšia hudba
+            cena = abs(k - 1) * (1 if k > 1 else 1.5) + .2 * max(0, celkom - DLHY) + 10 * (navyse - vp)
             moznosti.append((cena, u, d, celkom, stoji + vp, navyse - vp))
             if kratky and not doteraz['chyby']:
                 break

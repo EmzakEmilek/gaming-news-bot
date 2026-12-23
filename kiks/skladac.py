@@ -1,7 +1,7 @@
 """Zo scenára hotový reel alebo obrázok: python3 skladac.py scenar.json --von priecinok --meno 21-michal [--norender] [--koniec kratky]
 Vyrobí <meno>.mp4 (alebo .png), <meno>.jpg (úvodná snímka 1080 x 1920, pri obrázku celý obrázok 1080 x 1350), <meno>-harok.jpg (12 snímok s časmi) a <meno>-vysledok.json. Pri chybe ok = false a návratový kód 1.
 --norender urobí to isté bez videa (pár sekúnd): hárok a úvodnú snímku vyfotí priamo zo stránky.
---koniec kratky (alebo "koniec": "kratky" v scenári) vynechá vetu „Toto som…“: vtip ostane na obraze a Kiks si ho zapíše pri ňom. Reel je o 1,5 s kratší. Obrázka sa netýka."""
+--koniec kratky (alebo "koniec": "kratky" v scenári) vynechá vetu „To som bol ja.“: vtip ostane na obraze a Kiks si ho zapíše pri ňom. Reel je o 2 s kratší. Obrázka sa netýka."""
 from __future__ import annotations
 
 import argparse
@@ -59,7 +59,7 @@ def zapis(s: dict, r: dict) -> dict:
         p.pop('zvuky')
     obraz = dict(druh=s['druh'], format=s['format'], meno=s['meno'], rod=s['rod'], vec=sr.priprav(s['vec']), sceny=r['sceny'], pointa=s['pointa'])
     obraz['vec'].pop('zvuky')
-    return dict(druh=s['druh'], meno=s['meno'], rod=s['rod'], nadpis=s['nadpis'], n=sr.ciarky(s), m=1, sceny=sceny, zvuky=zvuky, reci=[], scenar=obraz)
+    return dict(druh=s['druh'], meno=s['meno'], rod=s['rod'], uvod=s['riadok'], nadpis=s['nadpis'], n=sr.ciarky(s), m=1, sceny=sceny, zvuky=zvuky, reci=[], scenar=obraz)
 
 
 def tl_obrazka(s: dict) -> dict:

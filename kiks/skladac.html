@@ -3,10 +3,10 @@
 <style>body{margin:0;width:1080px;height:1920px;overflow:hidden;font-family:Rubik}#w{position:absolute;inset:0;overflow:hidden;background:#F3F1F4}.d #w{background:#141114}svg{position:absolute;inset:0;font-family:Rubik}
 #cap{position:absolute;left:80px;right:80px;top:250px;display:flex;justify-content:center;font-weight:800;font-size:82px;line-height:1.1;letter-spacing:-.02em;word-spacing:.06em;color:#141114;text-align:center}#cap div{text-wrap:balance;transform-origin:50% 100%}#cap .k{background:#FF2EC4;border-radius:52px;padding:38px 52px 42px}#cap span{display:inline-block}#cap .hl{background:#141114;color:#FF2EC4;border-radius:22px;padding:6px 20px 10px;margin:-6px 0 -10px}</style>
 <div id="w"><svg id="s" width="1080" height="1920" viewBox="0 0 1080 1920"></svg><div id="cap"></div></div>
-<script src="pomocky.js"></script><script src="kulisy.js"></script><script src="zaklad.js"></script><script src="skladac.js"></script><script src="skladac_predmety.js"></script><script src="skladac_mobil.js"></script><script src="skladac_svet.js"></script><script src="skladac_obrazok.js"></script>
+<script src="pomocky.js"></script><script src="kulisy.js"></script><script src="zaklad.js"></script><script src="ludia.js"></script><script src="skladac.js"></script><script src="skladac_predmety.js"></script><script src="skladac_mobil.js"></script><script src="skladac_svet.js"></script><script src="skladac_obrazok.js"></script>
 <script>
 // ?n=meno číta meno.tl.js (video, pri kratšom konci s príponou v &v=), ?d=z|p je prázdna stránka na skúšanie kulís. &o=1 je obrázok 1080 x 1350.
-if(DARK)document.body.className='d';if((TL.scenar||{}).rod==='z')LUDIA.ja={v:'drdol'}; // oslovená susedka nemá mužský účes
+if(DARK)document.body.className='d';
 if(Q.get('o')){document.body.style.height='1350px';$('s').setAttribute('height',1350);$('s').setAttribute('viewBox','0 0 1080 1350')}
 const PISMA=Promise.all([400,600,700,800,900].flatMap(w=>[document.fonts.load(w+' 100px Rubik','abc'),document.fonts.load(w+' 100px Rubik','ľšč')])).then(()=>_mem.clear());
 const _tit={};
@@ -19,8 +19,8 @@ function frame(t){if(TL.scenar.format==='obrazok'){$('s').innerHTML=obrazok(TL.s
  let i=TL.segs.findIndex(g=>t<g.end);if(i<0)i=TL.segs.length-1;const g=TL.segs[i],u=t-g.start;$('s').innerHTML=kresli(t,g,u);
  const l=g.nocap?null:L.find(l=>l.seg===i);if(!l){$('cap').innerHTML='';return}titulok(g.tit?_slova(g.tit):l.words,u,g.lead??.1,g.fs||82)}
 // skúška jednej kulisy bez časovej osi: s = pripravená kulisa, kde = vec | scena | obrazok
-function skusKulisu(s,u,kde,meno='sused'){TL.meno=meno;const P=`<rect width="1080" height="1920" fill="${BG}"/>`;
- $('s').innerHTML=kde==='vec'?uvod(meno,.9,u,`<g id="kul">${GG(0,0,.94,0,kulisa(s,.6+u,u,'vec').h)}</g>`):P+scena(s,u,u);
+function skusKulisu(s,u,kde,meno='sused',riadok='Ideš večer domov a mobil v taške zrazu začne hrať pesničku.'){TL.meno=meno;TL.uvod=riadok;const P=`<rect width="1080" height="1920" fill="${BG}"/>`;
+ $('s').innerHTML=kde==='vec'?uvodS(.9,u,s):P+scena(s,u,u);
  if(s.titulok&&kde==='scena')titulok(_slova(s.titulok),u,.1);else $('cap').innerHTML=''}
 window.frame=frame;
 // kontrola po nakreslení: čo pretieklo, čo sa prekrýva, čo je primalé. Vráti zoznam viet.

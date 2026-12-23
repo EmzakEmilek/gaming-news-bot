@@ -94,7 +94,16 @@ const scena=(s,u,t)=>{const r=kulisa(s,u,t,'scena'),tit=!!s.titulok,cy=tit?918:8
 // kratší koniec: veľký Kiks vyskočí vpravo dole a zapíše si vtip, ktorý ostáva na obraze. Zápisník je vedľa hovoriaceho a pod okienkom, nezakryje ani jedno. nizko = hovoriaci drží vec vpravo pred sebou, Kiks je menší a pod ňou.
 const zapise=(t,u,nizko)=>{const [x,y,s,X,Y,S]=nizko?[860,1545,1.2,630,1535,.5]:[850,1500,1.35,622,1510,.54];return `<g id="kiks">${K(t,9,{mood:'podfuk',x,y:lerp(2300,y,back(u/.2,.8)),s,look:[-.3,.2]})}</g><g id="zapisnik">${pisem(X,Y,S,TL.n,u,TL.nazov,TL.m||1)}</g>`};
 
-function kresli(t,g,u){const S=TL.scenar;if(g.id==='a')return uvod(TL.meno,u,t,`<g id="kul">${GG(0,0,.94,0,kulisa(S.vec,.6+u,t,'vec').h)}</g>`);
+// ---- ÚVOD: hore „Hej, meno.“ a veta o situácii, pod nimi vec z úvodu a oslovený človek, ktorý na ňu pozerá, vpravo dole Kiks.
+// Keď je oslovený v kulise už nakreslený, druhýkrát sa nekreslí a kulisa je väčšia.
+const jaVnutri=s=>JSON.stringify(s).includes('"ja"')||(['clovek','izba'].includes(s.kulisa)&&!s.typ&&s.akcia!=='prazdna'&&(s.kulisa!=='izba'||!!s.akcia))||['svetla','vytah'].includes(s.kulisa);
+const uvodS=(u,t,vec)=>{const osl=`Hej, ${TL.meno}.`,s=vojde(osl,880,158),y=372,g=DARK&&u>.1&&u<.38,q=Math.floor(u*16),h=s*.74,e=[y-h-40,y-h*.66,y-h*.3,y+60],{fs,l}=rozloz(TL.uvod,870,250,78,{lh:1.16,n:3,wt:700}),dol=y+22+l.length*fs*1.16;
+ const nm=g?[0,1,2].map(i=>`<clipPath id="uv${++_u}"><rect x="-300" y="${e[i]}" width="1700" height="${e[i+1]-e[i]+.8}"/></clipPath><g transform="translate(${((rnd(q*5+i*11)-.5)*150).toFixed(1)} 0)"><g clip-path="url(#uv${_u})">${T(76,y,s,osl,i===1?PINK:'#fff')}</g></g>`).join(''):T(76,y,s,osl,FG);
+ const kl=DARK?0:pulz(u,.06,.13)+pulz(u,.3,.13),p=DARK?back((u-.16)/.26,1.4):1,sam=jaVnutri(vec),m=sam?.98:.85,cy=dol+50+355*m;
+ return `<rect width="1080" height="1920" fill="${BG}"/>${GG(sam?500:560,cy,m,0,`<g id="kul">${kulisa(vec,.6+u,t,'vec').h}</g>`)}`+(sam?'':`<g id="tvar">${clovek(265,1500,1.25,'ja',{dole:700,look:[.5,-.8]})}</g>`)+nm+l.map((a,i)=>T(80,y+100+i*fs*1.16,fs,a,FG,'start',700)).join('')
+  +K(t,u>.14&&u<.4&&DARK?u-.14:9,{mood:'podfuk',x:850,y:lerp(2250,1585,p),s:1.12,look:[-.5,-.7]})+(DARK?'':hand(985,1770+cl((u-.5)/.2)*400-kl*70,{k:'prst',s:1.2+kl*.25,r:-14}))};
+
+function kresli(t,g,u){const S=TL.scenar;if(g.id==='a')return uvodS(u,t,S.vec);
  const kr=TL.kratky?g.id==='f'?2:1:0;
  if(g.id==='f'&&!kr)return zaver(t,u,TL.n,TL.nazov,TL.m||1);
  const p=g.id==='p'||g.id==='v'||kr===2;

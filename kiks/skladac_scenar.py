@@ -3,10 +3,11 @@
 Scenár postu: spoločný formát pre AI, backoffice a výrobu videa. Kontrola vráti zoznam chýb v slovenčine.
 
 {"druh": "p", "format": "reel", "meno": "Samo", "rod": "m", "nadpis": "Ukážka",
- "vec": {"kulisa": "…", …}, "sceny": [{"kulisa": "…", "titulok": "Povieš *mobilu:", …}, …],
+ "riadok": "Telefonuješ v plnej kancelárii.", "vec": {"kulisa": "…", …},
+ "sceny": [{"kulisa": "…", "titulok": "Povieš *mobilu:", …}, …],
  "pointa": {"kto": "Kolega", "text": "Dobré ráno."}, "popis": "…", "alt": "…"}
-Obrázok má namiesto vec a sceny polia "riadok" (veta) a "obrazok" (jedna kulisa).
-Nepovinné pole "koniec": "kratky" dá reelu kratší koniec, bez vety „Toto som…“ alebo „Toto si…“.
+"riadok" je veta pod oslovením, ktorá povie situáciu. Obrázok má namiesto vec a sceny pole "obrazok" (jedna kulisa).
+Nepovinné pole "koniec": "kratky" dá reelu kratší koniec, bez vety „To som bol ja.“ alebo „Za toto si môžeš sám.“
 Hviezdička pred slovom v titulku = zvýraznené slovo. Zoznam kulís a ich polí je v kulisy.json (dodáva výroba).
 """
 from __future__ import annotations
@@ -32,6 +33,7 @@ class Format(StrEnum):
 KATALOG = Path(__file__).with_name("kulisy.json")
 SUSEDIA = {"sused": "m", "susedka": "z"}
 NADPIS_MAX, TITULOK_MAX, POINTA_MAX, POPIS_MAX = 18, 34, 48, 400
+RIADOK_MAX, RIADOK_OBRAZKA_MAX = 70, 90
 SCEN_MIN, SCEN_MAX = 2, 5
 KRATKY = "kratky"
 TRIEDY = {"string": str, "integer": int, "number": (int, float), "boolean": bool, "array": list, "object": dict}
@@ -53,8 +55,8 @@ def zaver(s: dict) -> str:
     if s.get("koniec") == KRATKY:
         return "Zapisujem si."
     if s["druh"] == Druh.PRIZNANIE:
-        return "Toto som spôsobil ja. Zapisujem si."
-    return f"Toto si {'spôsobila' if s.get('rod') == 'z' else 'spôsobil'} ty. Zapisujem si."
+        return "To som bol ja. Zapisujem si."
+    return f"Za toto si môžeš {'sama' if s.get('rod') == 'z' else 'sám'}. Zapisujem si."
 
 
 def texty(s: dict) -> list[str]:
@@ -161,8 +163,8 @@ def skontroluj(s: dict) -> list[str]:
     else:
         _text(pointa, "text", POINTA_MAX, chyby, kde="pointa.")
         _text(pointa, "kto", 24, chyby, povinne=False, kde="pointa.")
+    _text(s, "riadok", RIADOK_OBRAZKA_MAX if s.get("format") == Format.OBRAZOK else RIADOK_MAX, chyby)
     if s.get("format") == Format.OBRAZOK:
-        _text(s, "riadok", 90, chyby)
         _kulisa(s.get("obrazok"), "obrazok", "obrazok", chyby)
         return chyby
     _kulisa(s.get("vec"), "vec", "vec", chyby)
