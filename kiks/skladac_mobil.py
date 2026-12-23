@@ -14,11 +14,11 @@ def _klik(c: Cas, kedy: float, kiks: bool, po=.55, zvuk='klik', citat=0.0) -> Ca
 
 @kulisa('Rozpísaná správa, ktorá sa píše po písmenách a potom odíde. Na všetko, čo sa pokazí písaním: zlý príjemca, preklep, oprava textu.',
         dict(komu='Šéf', text='Prídem hneď.', kiks='prepise', novy_text='Prídem hnedý.'),
-        dict(text=txt(60, 'text správy'), komu=txt(16, 'komu píšeš; vynechaj, ak by to prezradilo pointu'), tlacidlo=txt(12, 'nápis na tlačidle, inak Odoslať'),
+        dict(text=txt(60, 'text správy; hviezdička pred slovom ho po dopísaní zvýrazní, napríklad zle napísaný deň, ktorý by divák prehliadol'), komu=txt(16, 'komu píšeš; vynechaj, ak by to prezradilo pointu'), tlacidlo=txt(12, 'nápis na tlačidle, inak Odoslať'),
              akcia=vyber({'odosle': 'človek ju po dopísaní odošle', 'pise': 'len píše, neodošle'}), novy_text=txt(60, 'na čo Kiks správu prepíše')),
         ['text'], kiks={'prepise': 'prepíše správu na novy_text', 'odosle': 'odošle ju za človeka'}, treba={'prepise': ['novy_text']})
 def sprava(p, akt):
-    vstup, zv, k = pisanie(p['text'])
+    vstup, zv, k = pisanie(p['text'].replace('*', ''))
     c = Cas(k + .6, vstup, {}, zv)
     if akt == 'prepise':
         a = k + .3
@@ -40,6 +40,7 @@ def sprava(p, akt):
              bubliny=zoznam(1, 3, dict(kto_pise=vyber({'ja': 'oslovený človek (vpravo)', 'oni': 'druhá strana (vľavo)'}), text=txt(32, 'text; pri hlasovke jej dĺžka, napríklad 6 min'),
                                        typ=vyber({'text': 'správa', 'hlasovka': 'hlasová správa'}), meno=txt(12, 'kto píše, len v skupine')),
                             ['kto_pise', 'text'], 'správy v poradí, ako prídu'),
+             pod_bublinou=txt(28, 'malý popis pod poslednou bublinou, napríklad kto alebo čo ju naozaj poslalo; len keď sú bubliny najviac dve'),
              pise=ano('na konci sa ukážu tri bodky, druhá strana odpisuje'),
              stav=vyber({'nic': 'nič', **POCASIE}, 'okno za človekom, ktorý hovorí pointu, a počasie v ňom: ')),
         ['bubliny'], kiks={'napise': 'poslednú tvoju bublinu napíše on'})
@@ -127,8 +128,9 @@ def videohovor(p, akt):
 
 
 @kulisa('Vyhľadávač cez celú šírku s veľkým hľadaným textom, prípadne s výsledkami. S divaci = true ho naraz vidia aj ľudia z videohovoru pod ním.',
-        dict(text='ako uvariť vajce', divaci=True),
-        dict(text=txt(44, 'čo hľadáš'), vysledky=dict(type='array', minItems=1, maxItems=3, items=txt(30, 'výsledok'), description='nájdené výsledky'),
+        dict(text='ako uvariť vajce', vysledky=['Vajce na tvrdo', 'Koľko minút', 'Objednaj si'], navstiveny=2, divaci=True),
+        dict(text=txt(44, 'čo hľadáš'), vysledky=dict(type='array', minItems=1, maxItems=3, items=txt(30, 'výsledok'), description='nájdené výsledky, na obraze sú očíslované'),
+             navstiveny=cele(1, 3, 'ktorý výsledok v poradí už človek otváral, je sivý s fajkou'),
              divaci=ano('text je tam hneď celý a pozerajú sa naň cudzí ľudia'), novy_text=txt(44, 'na čo Kiks hľadanie prepíše')),
         ['text'], kiks={'prepise': 'prepíše hľadaný text na novy_text'}, treba={'prepise': ['novy_text']})
 def vyhladavac(p, akt):
@@ -142,9 +144,10 @@ def vyhladavac(p, akt):
         k += .8 + cit(p['novy_text'], slovo=.18)
         c.d = k + .3
     if p.get('vysledky'):
-        c.akcie['vysledky'] = k + .2
-        c.zvuky.append((k + .2, 'pop', .3))
-        c.d = k + .4 + cit(*p['vysledky'], slovo=.17)
+        v = .45 if p.get('divaci') and akt != 'prepise' else k + .2
+        c.akcie['vysledky'] = v
+        c.zvuky.append((v, 'pop', .3))
+        c.d = k + .2 + cit(*p['vysledky'], zac=.2, slovo=.17)
     return c
 
 
@@ -226,7 +229,7 @@ def zoznam_(p, akt):
 
 @kulisa('Mail s nadpisom, veľkým textom, prípadne kresbou a prepínačom. Na automatickú odpoveď, pozvánku, oznam, potvrdenie objednávky.',
         dict(nadpis='Automatická odpoveď', text='Som do piatka preč.', ikona='slnecnik', prepinac=True),
-        dict(nadpis=txt(24, 'predmet mailu alebo čo sa nastavuje'), text=txt(60, 'text mailu'), ikona=ikona('kresba v maile'), prepinac=ano('dole je prepínač a človek ho zapne'), novy_text=txt(60, 'na čo Kiks mail prepíše')),
+        dict(nadpis=txt(24, 'predmet mailu alebo čo sa nastavuje'), text=txt(60, 'text mailu'), ikona=ikona('kresba v maile'), prepinac=ano('dole je prepínač a človek ho zapne; nápis Zapnutá, Zapnutý alebo Zapnuté sa riadi prvým slovom nadpisu'), novy_text=txt(60, 'na čo Kiks mail prepíše')),
         ['nadpis', 'text'], kiks={'prepise': 'prepíše mail na novy_text', 'zapne': 'zapne prepínač za človeka'}, treba={'prepise': ['novy_text'], 'zapne': ['prepinac']})
 def mail(p, akt):
     x = .2 + cit(p['nadpis'], p['text'], slovo=.22)
@@ -275,7 +278,7 @@ def subory(p, akt):
 
 @kulisa('Reklama cez celý displej s tovarom, cenou, tlačidlom a krížikom v rohu. Človek ju chce zavrieť. Na reklamy, omylom kúpené veci, krížik, ktorý sa nedá trafiť.',
         dict(ikona='panvica', nazov='Panvica', cena='19 €', kiks='posunie'),
-        dict(ikona=ikona('čo reklama ponúka'), nazov=txt(16, 'názov tovaru'), cena=txt(10, 'cena'), tlacidlo=txt(14, 'nápis, inak Kúpiť'),
+        dict(ikona=ikona('čo reklama ponúka'), nazov=txt(16, 'názov tovaru'), cena=txt(10, 'cena'), tlacidlo=txt(14, 'nápis, inak Kúpiť; v reeli sa po ťuknutí zmení na Objednané'),
              akcia=vyber({'zavrie': 'človek trafí krížik a reklama zmizne', 'kupi': 'človek ťukne na tlačidlo', 'pozera': 'reklama len svieti'})),
         ['ikona', 'nazov'], kiks={'posunie': 'presunie krížik na tlačidlo, človek naň ťukne a tovar si objedná'})
 def reklama(p, akt):

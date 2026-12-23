@@ -119,8 +119,8 @@ def pointa_stoji(p: dict) -> tuple[float, float]:
 
 
 def _strop_prvej(p: dict, vec: dict) -> float:
-    """Prvá scéna ukáže, ako to malo byť, a ide sa ďalej. Dlhšia smie byť, len keď v nej Kiks niečo robí alebo pribudol text, ktorý v úvode nebol."""
-    if cin(p):
+    """Prvá scéna ukáže, ako to malo byť, a ide sa ďalej. Dlhšia smie byť, len keď v nej Kiks niečo robí, keď je to iná hlasovka než v úvode alebo keď pribudol text, ktorý v úvode nebol."""
+    if cin(p) or p['kulisa'] == 'hlasovka' != vec['kulisa']:
         return POMALY * p['d0']
     stare = {w for _, t in texty_s_miestom(vec) for w in t.lower().split()}
     nove = [w for k, t in texty_s_miestom({k: v for k, v in p.items() if k not in ('z', 'zvuky', 'titulok')}) for w in t.lower().split() if w not in stare]

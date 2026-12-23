@@ -23,9 +23,9 @@ const rozloz=(txt,w,h,max=120,{lh=1.12,n=6,wt=900,min=56}={})=>{txt=String(txt??
  for(let i=0;i<4&&b.fs<Math.min(min,max);i++){const d=Math.max(...sl.map(x=>x.length));if(d<13)break;sl=sl.flatMap(x=>x.length===d?[x.slice(0,Math.ceil(d/2))+'-',x.slice(Math.ceil(d/2))]:[x]);const c=skus(sl);if(c.fs>b.fs*1.1)b=c;else break}
  b.l=b.l.map(x=>x.replace(/\u00a0/g,' '));if(document.fonts.check('900 20px Rubik'))_mem.set(key,b);return b};
 // odsek v obdĺžniku x, y (horný kraj), w, h. zar: start (x = ľavý kraj) | middle (x = stred) | end. kolko = koľko znakov je už napísaných, zvyr = poradie slov s ružovým podkladom
-const odst=(x,y,w,h,txt,{max=120,zar='start',c=INK,lh=1.12,n=6,wt=900,va=.5,kolko=1e9,kurzor=0,zvyr=null}={})=>{const {fs,l}=rozloz(txt,w,h,max,{lh,n,wt}),H=l.length*fs*lh,y0=y+(h-H)*va;let z=kolko,s='',W=0,ku='';
- l.forEach((r,i)=>{const v=r.slice(0,Math.max(0,z)),by=y0+fs*.86+i*fs*lh;if(zvyr&&zar==='start'){const sl=r.split(' ');let k=0;sl.forEach(a=>{if(zvyr.has(W++)){const xa=x+(k?tw(sl.slice(0,k).join(' ')+' ',fs,wt):0);s+=`<path d="${RR(xa-fs*.09,by-fs*.8,tw(a,fs,wt)+fs*.18,fs*1.04,fs*.18)}" fill="${PINK}"/>`}k++})}
-  if(v)s+=T(x,by,fs,v,c,zar,wt);if(kurzor&&z>=0&&(z<=r.length||i===l.length-1)&&!ku)ku=`<rect x="${(x+(v?tw(v,fs,wt):0)+fs*.06).toFixed(1)}" y="${(by-fs*.8).toFixed(1)}" width="${(fs*.08).toFixed(1)}" height="${(fs*.98).toFixed(1)}" fill="${c}"/>`;z-=r.length+1});
+const odst=(x,y,w,h,txt,{max=120,zar='start',c=INK,lh=1.12,n=6,wt=900,va=.5,kolko=1e9,kurzor=0,zvyr=null,zf=PINK}={})=>{const {fs,l}=rozloz(txt,w,h,max,{lh,n,wt}),H=l.length*fs*lh,y0=y+(h-H)*va;let z=kolko,s='',W=0,ku='';
+ l.forEach((r,i)=>{let bi='';const v=r.slice(0,Math.max(0,z)),by=y0+fs*.86+i*fs*lh;if(zvyr&&zar==='start'){const sl=r.split(' ');let k=0;sl.forEach(a=>{const xa=x+(k?tw(sl.slice(0,k).join(' ')+' ',fs,wt):0);if(zvyr.has(W++)){s+=`<path d="${RR(xa-fs*.09,by-fs*.8,tw(a,fs,wt)+fs*.18,fs*1.04,fs*.18)}" fill="${zf}"/>`;}if(zf===INK)bi+=T(xa,by,fs,a,zvyr.has(W-1)?'#fff':c,'start',wt);k++})}
+  if(v)s+=bi||T(x,by,fs,v,c,zar,wt);if(kurzor&&z>=0&&(z<=r.length||i===l.length-1)&&!ku)ku=`<rect x="${(x+(v?tw(v,fs,wt):0)+fs*.06).toFixed(1)}" y="${(by-fs*.8).toFixed(1)}" width="${(fs*.08).toFixed(1)}" height="${(fs*.98).toFixed(1)}" fill="${c}"/>`;z-=r.length+1});
  return `<g class="txt" data-b="${[zar==='start'?x:zar==='middle'?x-w/2:x-w,y,w,h].map(v=>v.toFixed(0))}">${s}${ku}</g>`};
 const riadok=(x,y,w,fs,txt,c=INK,zar='start',wt=900)=>T(x,y,vojde(txt,w,fs,wt),txt,c,zar,wt); // jeden riadok, y = účiarie
 
@@ -53,8 +53,8 @@ const KTO=[[/mail|odpoved|schrank/,'#obalka'],[/navigac|mapa|gps/,'#auto'],[/pok
 const typOd=kto=>{const s=bezD(kto);if(!s)return'';for(const [r,t] of KTO)if(r.test(s))return t;return /a$/.test(s.split(' ')[0])?'kamaratka':'kamarat'};
 // kto hovorí pointu: figúrka zo scenára, oslovený človek pod vlastným menom, inak podľa mena
 const typPointy=P=>P.typ||(P.kto&&bezD(P.kto)===bezD(TL.meno)?'ja':typOd(P.kto));
-// okienko s oslovenou osobou pri pointe: vidno, komu sa to stalo. Stred x, y, veľkosť 230 x 270, v Priznaní má štítok s menom
-const svedok=(x,y,q,k=1)=>{if(q<=0)return'';const m=DARK?TL.meno:'';return `<g id="svedok">${GG(x,y,q*k,0,vyrez(0,0,230,270,clovek(0,m?-20:4,m?.7:.76,'ja',{oci:'velke',m:.55,look:[-.6,-.7],dole:700})+(m?`<rect x="-115" y="72" width="230" height="64" fill="#fff"/>${T(0,120,vojde(m,196,48),m,INK,'middle')}`:''),{f:DARK?SD:STENA,c:DARK?'#fff':INK,rx:50}))}</g>`};
+// okienko s oslovenou osobou pri pointe: vidno, komu sa to stalo. ob = čo má na sebe navyše (župan, pyžamo). Stred x, y, veľkosť 230 x 270, v Priznaní má štítok s menom
+const svedok=(x,y,q,k=1,ob='')=>{if(q<=0)return'';const m=DARK?TL.meno:'';return `<g id="svedok">${GG(x,y,q*k,0,vyrez(0,0,230,270,clovek(0,m?-20:4,m?.7:.76,'ja',{oci:'velke',m:.55,look:[-.6,-.7],dole:700})+GG(0,m?-20:4,m?.7:.76,0,ob)+(m?`<rect x="-115" y="72" width="230" height="64" fill="#fff"/>${T(0,120,vojde(m,196,48),m,INK,'middle')}`:''),{f:DARK?SD:STENA,c:DARK?'#fff':INK,rx:50}))}</g>`};
 // pointa: postava vľavo dole, veľká bublina nad ňou, vpravo okienko s osloveným a pod ním Kiks. b = hák poslednej kulisy {pozadie, ruky, vedla}: vec vedla ostáva vpravo hore, okienko je potom pod ňou.
 // kr (kratší koniec, len TL.kratky): 0 = nie, 1 = pointa, 2 = pointa ostáva a Kiks si ju zapisuje. Skladá sa vyššie (VYSSIE) a malý Kiks na konci zmizne, dole je tak miesto pre veľkého aj so zápisníkom.
 // Okienko chýba, keď pointu hovorí sám oslovený (je v zábere celý) alebo keď hák vráti bez: 1 (okienko by zakrylo vec, na ktorej vtip stojí), vtedy smie dať aj kiks: [x, y, veľkosť].
@@ -62,12 +62,12 @@ const VYSSIE=105;
 // kratší koniec: vec v ruke hovoriaceho, ktorá siaha doprava, by zakryl zápisník. Vtedy je hovoriaci aj s ňou menší (male). Dvere a rám hovoru končia po posunutí nad spodným krajom, preto sa ich zvislé strany predĺžia (dlhe).
 const _miesto=new WeakMap(),miesto=(l,typ)=>{if(!_miesto.has(l)){const h=HAK[l.kulisa],b=h&&h(l,9,0,typ)||{},r=b.ruky&&!b.bez?okraje(b.ruky):[0,0,0,0];_miesto.set(l,{male:r[2]>470&&r[3]<1900,dlhe:!!b.pozadie&&okraje(b.pozadie)[3]>1900})}return _miesto.get(l)};
 const predlz=h=>{const i='d'+(++_u);return `<clipPath id="${i}"><path d="M-900 -900H2000V1800H-900Z"/></clipPath><clipPath id="${i}d"><path d="M-900 1800H2000V2600H-900Z"/></clipPath><g clip-path="url(#${i})">${h}</g><g clip-path="url(#${i}d)"><g transform="translate(0 300)">${h}</g></g>`};
-const vyrok=(t,u,p,b={},kr=0)=>{const od=.12,q=nast(u,od),q2=nast(u,od+.06),typ=typPointy(p),m=usta(t,u,od,p.text),ok=typ!=='ja'&&!b.bez,Kk=(x,y,s,look=[-1,-.6])=>kr===2?'':`<g id="kiks">${K(t,9,{mood:DARK?'podfuk':'kamen',x,y,s,look})}</g>`;
- if(!typ&&kr)return povieSam(p.text,q)+(ok?svedok(280,1330,q2,1.2)+Kk(720,1420,1.45,[0,-1]):Kk(500,1400,1.5,[0,-1]));
- if(!typ)return povieSam(p.text,q)+(ok?svedok(745,1385,q2,1.3)+Kk(330,1420,1.45,[0,-1]):Kk(500,1400,1.5,[0,-1]));
+const vyrok=(t,u,p,b={},kr=0)=>{const od=.12,sv=(x,y,q,k=1)=>svedok(x,y,q,k,b.oblek),q=nast(u,od),q2=nast(u,od+.06),typ=typPointy(p),m=usta(t,u,od,p.text),ok=typ!=='ja'&&!b.bez,Kk=(x,y,s,look=[-1,-.6])=>kr===2?'':`<g id="kiks">${K(t,9,{mood:DARK?'podfuk':'kamen',x,y,s,look})}</g>`;
+ if(!typ&&kr)return povieSam(p.text,q)+(ok?sv(280,1330,q2,1.2)+Kk(720,1420,1.45,[0,-1]):Kk(500,1400,1.5,[0,-1]));
+ if(!typ)return povieSam(p.text,q)+(ok?sv(745,1385,q2,1.3)+Kk(330,1420,1.45,[0,-1]):Kk(500,1400,1.5,[0,-1]));
  const fig=typ[0]==='#'?GG(265,1400,1.05,wob(t,m?2.5:0,30),PRED[typ.slice(1)](t)):clovek(265,1370,1.3,typ,{m,look:[.5,-.4],dole:700});
  const hovori=(kr&&b.dlhe?predlz(b.pozadie):b.pozadie||'')+fig+(b.ruky||'');
- return (kr?`<g id="hovori" transform="${b.male?'translate(60 1080) scale(.8) translate(-60 -1080)':''}">${hovori}</g>`:hovori)+povie(80,1080,850,kr?495:505,p.text,{kto:p.kto,q,max:200,ch:170,n:4})+(b.vedla?`<g id="vedla">${b.vedla}</g>`:'')+(ok?b.vedla?(kr?svedok(562,1235,q2,.9):svedok(553,1475,q2))+Kk(828,1540,.95):svedok(800,1266,q2)+Kk(800,1560,1):b.kiks?Kk(...b.kiks):Kk(800,b.vedla?1530:1480,b.vedla?1:1.15))};
+ return (kr?`<g id="hovori" transform="${b.male?'translate(60 1080) scale(.8) translate(-60 -1080)':''}">${hovori}</g>`:hovori)+povie(80,1080,850,kr?495:505,p.text,{kto:p.kto,q,max:200,ch:170,n:4})+(b.vedla?`<g id="vedla">${b.vedla}</g>`:'')+(ok?b.vedla?(kr?sv(562,1235,q2,.9):sv(553,1475,q2))+Kk(828,1540,.95):sv(800,1266,q2)+Kk(800,1560,1):b.kiks?Kk(...b.kiks):Kk(800,b.vedla?1530:1480,b.vedla?1:1.15))};
 // hák poslednej kulisy. Vec vedla sa pri okienku zmestí do okna 260 x 300 so stredom 812, 1243, väčšia sa zmenší
 const _hak=new WeakMap(),hak=(l,u,t,typ)=>{const h=HAK[l.kulisa],b=h?h(l,u,t,typ)||{}:{};if(!b.vedla||b.bez||typ==='ja'||!typ)return b;
  if(!_hak.has(l)){const [x,y,X,Y]=okraje(h(l,9,0,typ).vedla),s=Math.min(1,260/(X-x),300/(Y-y)),w=(X-x)/2*s,v=(Y-y)/2*s;_hak.set(l,`translate(${cl((x+X)/2,682+w,942-w).toFixed(1)} ${cl((y+Y)/2,1093+v,1393-v).toFixed(1)}) scale(${s.toFixed(3)}) translate(${(-(x+X)/2).toFixed(1)} ${(-(y+Y)/2).toFixed(1)})`)}

@@ -9,10 +9,10 @@ from skladac_mobil import _klik
              stav=vyber(POCASIE, 'čo je na konci za oknom: '), text=txt(28, 'bublina, ktorá sa medzitým stále opakuje')),
         ['typ', 'od', 'do'], kiks={'pretoci': 'pretočí čas on'})
 def cas(p, akt):
-    a = .55 if akt else .3
-    c = Cas(a + 1.75, dict(od=a, do=a + 1.15, text=a + .1), dict(deje=a + 1.15), [(round(a + i * .19, 2), 'tuk', .3) for i in range(7)] + [(a + 1.15, 'ding', .22)])
+    a, d = .55 if akt else .15 if p['typ'] == 'kalendar' else .3, .75 if p['typ'] == 'kalendar' and not akt and not p.get('text') else 1.15
+    c = Cas(a + d + .6, dict(od=a, do=a + d, text=a + .1), dict(deje=a + d), [(round(a + i * d / 6, 2), 'tuk', .3) for i in range(6)] + [(a + d, 'ding', .22)])
     if akt:
-        c.akcie.update(kiks=a, hotovo=a + 1.15)
+        c.akcie.update(kiks=a, hotovo=a + d)
     return c
 
 
@@ -30,13 +30,13 @@ def cislo(p, akt):
     return c
 
 
-@kulisa('Tovar v obchode na internete: veľká kresba, názov, cena a tlačidlo. Podrobnosť pod cenou, ktorú si človek nevšimne a divák áno, napríklad rozmer.',
+@kulisa('Tovar v obchode na internete: veľká kresba, názov, cena a tlačidlo. Podrobnosť malým písmom pod cenou, ktorú si divák všimne až spätne, napríklad rozmer.',
         dict(nazov='Stolička', cena='30 €', ikona='gauc', drobne='Bez nôh'),
-        dict(nazov=txt(18, 'čo je to'), cena=txt(10, 'cena'), ikona=ikona('kresba tovaru'), drobne=txt(18, 'podrobnosť pod cenou, ktorú si človek nevšimol, čo najkratšia; v úvode ju nevidno'), tlacidlo=txt(16, 'nápis, inak Kúpiť'),
+        dict(nazov=txt(18, 'čo je to'), cena=txt(10, 'cena'), ikona=ikona('kresba tovaru'), drobne=txt(18, 'podrobnosť malým písmom pod cenou, čo najkratšia; v úvode ju nevidno'), tlacidlo=txt(16, 'nápis, inak Kúpiť'),
              akcia=vyber({'kupi': 'človek ťukne na tlačidlo', 'pozera': 'len si to pozerá'}), nova_cena=txt(10, 'na čo Kiks cenu prepíše')),
         ['nazov', 'cena', 'ikona'], kiks={'prepise': 'prepíše cenu na nova_cena', 'klikne': 'kúpi to za človeka'}, treba={'prepise': ['nova_cena']})
 def obchod(p, akt):
-    x = .25 + cit(p['nazov'], p['cena'], slovo=.18) + (.12 * len(p['drobne'].split()) if p.get('drobne') else 0)
+    x = .25 + cit(p['nazov'], p['cena'], slovo=.18) + (.05 * len(p['drobne'].split()) if p.get('drobne') else 0)
     c = Cas(x + .6, {}, dict(deje=.3), [(0, 'whoosh', .2)])
     if akt == 'prepise':
         c.akcie = dict(kiks=x + .1, hotovo=x + .6, deje=x + .6)
@@ -51,7 +51,7 @@ def obchod(p, akt):
 @kulisa('Zatvorené dvere, ozve sa zvonček, otvoria sa a stojí v nich človek, prípadne niečo drží. Na kuriéra, suseda, návštevu. Kto povie pointu, nech je ten istý človek.',
         dict(typ='kurier', ikona='obalka'),
         dict(typ=kto('kto stojí za dverami'), ikona=ikona('čo drží v rukách'), na_dlani=ano('vec je maličká a drží ju na vystretej dlani, napríklad gauč z bábikovského domčeka'), text=txt(40, 'čo povie; pointu sem nepíš'),
-             otvara=dict(type='object', properties=dict(typ=kto('kto otvára'), pyzamo=ano('je v pyžame, chystal sa spať')), required=['typ'], description='kto dvere otvára zvnútra, stojí vľavo vedľa nich')),
+             otvara=dict(type='object', properties=dict(typ=kto('kto otvára'), pyzamo=ano('je v pyžame, chystal sa spať'), zupan=ano('je v župane a má uterák na hlave, práve vyšiel zo sprchy')), required=['typ'], description='kto dvere otvára zvnútra, stojí vľavo vedľa nich')),
         ['typ'], kiks={'otvori': 'otvorí dvere on'})
 def dvere(p, akt):
     o = .6
@@ -154,13 +154,13 @@ def nabijacka(p, akt):
     return Cas(1.8, {}, dict(deje=.4), [(0, 'whoosh', .2)])
 
 
-def _miesto(popis):
-    return dict(type='object', properties=dict(text=txt(12, 'nápis nad miestom'), ikona=ikona('čo tam stojí')), required=['text'], description=popis)
+def _miesto(popis, **navyse):
+    return dict(type='object', properties=dict(text=txt(12, 'nápis nad miestom'), ikona=ikona('čo tam stojí'), **navyse), required=['text'], description=popis)
 
 
 @kulisa('Vec ide sama po podlahe z miesta na miesto. Vľavo je cieľ, kam má dôjsť, vpravo druhé miesto za otvorenými dverami. Na robotický vysávač, hračku, psa, auto, čokoľvek, čo odíde inam, než malo.',
         dict(ikona='vysavac', kam=dict(text='Obývačka', ikona='gauc'), inam=dict(text='Chodba'), kiks='otoci'),
-        dict(ikona=ikona('čo ide'), kam=_miesto('cieľ vľavo, kam to má dôjsť'), inam=_miesto('druhé miesto vpravo; bez ikony tam vidno len otvorené dvere')),
+        dict(ikona=ikona('čo ide'), kam=_miesto('cieľ vľavo, kam to má dôjsť'), inam=_miesto('druhé miesto vpravo; bez ikony tam vidno len otvorené dvere', schody=ano('za dverami vidno schody domu, vec teda odíde von z bytu'))),
         ['ikona', 'kam'], kiks={'otoci': 'otočí vec rukou a tá odíde na druhé miesto'}, treba={'otoci': ['inam']})
 def cesta(p, akt):
     if akt:
@@ -170,7 +170,7 @@ def cesta(p, akt):
 
 @kulisa('Posuvné dvere so senzorom nad nimi: niekto alebo niečo k nim príde a dvere sa otvoria, alebo ostanú zatvorené. Na obchod, úrad, garáž, bránu.',
         dict(typ='ja', akcia='mava', napis='Obchod', kiks='zakryje'),
-        dict(typ=kto('kto príde k dverám'), ikona=ikona('čo príde namiesto človeka, napríklad holub'), akcia=vyber({'stoji': 'čaká', 'mava': 'máva na senzor'}), napis=txt(10, 'nápis vedľa senzora'),
+        dict(typ=kto('kto príde k dverám; spolu s ikonou stojí bokom a len sa pozerá'), ikona=ikona('čo príde namiesto človeka, napríklad holub'), akcia=vyber({'stoji': 'čaká', 'mava': 'máva na senzor'}), napis=txt(10, 'nápis vedľa senzora'),
              stav=vyber({'otvoria_sa': 'senzor ho zbadá, dvere sa otvoria a vojde', 'zatvorene': 'ostanú zatvorené'})),
         [], kiks={'zakryje': 'zakryje senzor rukou, dvere ostanú zatvorené', 'pusti': 'senzor už zakrýva, stiahne ruku a dvere sa otvoria'})
 def posuvne_dvere(p, akt):
@@ -185,10 +185,10 @@ def posuvne_dvere(p, akt):
     return Cas(2.1, dict(od=.05, do=.6), dict(otvor=.75, vojde=1.1, deje=.75), [(.75, 'motor', .2), (.8, 'ding', .25)])
 
 
-@kulisa('Tma a kužeľ svetla, ktorý niečo hľadá. Jasne vidno to, na čo svetlo dopadne, okolie je v šere, a čo hovorí človek, ktorý ním svieti. Čím svieti, sa ukáže až pri pointe. Na hľadanie pod gaučom, výpadok prúdu, tajnú návštevu chladničky.',
+@kulisa('Tma a kužeľ svetla, ktorý niečo hľadá. Jasne vidno to, na čo svetlo dopadne, okolie je v šere, a čo hovorí človek, ktorý ním svieti. Keď hovorí, vidno v jeho ruke, čím svieti, pri pointe aj jeho. Na hľadanie pod gaučom, výpadok prúdu, tajnú návštevu chladničky.',
         dict(ikona='gauc', text='Kde mám okuliare?', svieti=dict(ikona='mobil')),
         dict(ikona=ikona('na čo svetlo svieti'), text=txt(40, 'čo hovorí človek so svetlom; v úvode to nevidno'),
-             svieti=dict(type='object', properties=dict(ikona=ikona('vec, ktorou svieti')), required=['ikona'], description='čím svieti; ukáže sa až vo chvíli, keď zaznie pointa')),
+             svieti=dict(type='object', properties=dict(ikona=ikona('vec, ktorou svieti')), required=['ikona'], description='čím svieti; na začiatku kužeľa je jeho ruka s touto vecou, len keď je vyplnený aj text')),
         ['ikona'])
 def tma(p, akt):
     if p.get('text'):
@@ -198,7 +198,7 @@ def tma(p, akt):
 
 @kulisa('Dom v reze: vľavo je vonku počasie, v strede múr so zatvorenými dverami, vpravo dnu vec, ktorá mala ísť von a ostala doma. Vonku môže stáť človek, ktorému teraz chýba, v daždi zmokne. Na dáždnik, kľúče, tašku.',
         dict(stav='dazd', ikona='dazdnik_zlozeny', typ='ja', kiks='drzi'),
-        dict(stav=vyber(POCASIE, 'aké je vonku počasie: '), ikona=ikona('čo ostalo doma'), typ=kto('kto stojí vonku')),
+        dict(stav=vyber(POCASIE, 'aké je vonku počasie: '), ikona=ikona('čo ostalo doma'), typ=kto('kto stojí vonku'), predpoved=ano('kto stojí vonku, drží mobil a na ňom predpoveď s veľkým slnkom')),
         ['stav', 'ikona'], kiks={'drzi': 'drží vec, aby ostala doma'})
 def predsien(p, akt):
     if akt:
@@ -220,10 +220,10 @@ def tlacidla(p, akt):
     return _klik(c, .8, False, .6) if p.get('klik') else c
 
 
-@kulisa('Pohľad z výťahu, vlaku alebo autobusu, v popredí stojí chrbtom oslovený človek: zastaví sa, dvere sa otvoria, za nimi je ten istý človek, dvere sa zavrú a ide sa ďalej. Každá zastávka je kratšia, na poslednej dvere ostanú otvorené.',
+@kulisa('Pohľad z výťahu, vlaku alebo autobusu, v popredí stojí chrbtom oslovený človek: zastaví sa, dvere sa otvoria, za nimi je ten istý človek, dvere sa zavrú a ide sa ďalej. Po schodoch kráča hore a na každej zastávke je o kúsok ďalej. Každá zastávka je kratšia, na poslednej dvere ostanú otvorené.',
         dict(zastavky=[dict(text='2'), dict(text='3'), dict(text='4', ikona='kava')], typ='pan', stav='schody'),
         dict(zastavky=zoznam(2, 4, dict(text=txt(8, 'číslo poschodia alebo krátky názov'), ikona=ikona('čo má človek za dverami od tejto zastávky navyše; čo už mal, to mu ostane, spolu najviac dve veci')), ['text'], 'zastávky v poradí'),
-             typ=kto('kto stojí za dverami'), stav=vyber({'schody': 'ide popri tebe po schodoch', 'chodba': 'stojí na chodbe'})),
+             typ=kto('kto stojí za dverami'), stav=vyber({'schody': 'kráča popri tebe hore po schodoch', 'chodba': 'stojí na chodbe'})),
         ['zastavky', 'typ'], kde='vec scena')
 def vytah(p, akt):
     c, x = Cas(0, {}, {}, []), .15
@@ -261,22 +261,17 @@ def pokladna(p, akt):
     return c
 
 
-@kulisa('Dve veľké okná vedľa seba, tvoje a to oproti, v oboch svieti lampa. Dole je mobil a jeden veľký povel, ktorý mu povieš. Bez Kiksa zhasne u teba. Na svetlo, ovládanie na diaľku, suseda oproti.',
-        dict(povel='Vypni sa.', typ='sused', ikona='noviny', kiks='zhasne_oproti'),
-        dict(povel=txt(14, 'čo mobilu povieš, napríklad Zhasni.; s výkričníkom je väčší a trasie sa'), typ=kto('kto býva oproti'), ikona=ikona('čo má ten oproti v rukách, napríklad knihu; pri pointe ju drží tiež'),
-             stav=vyber({'svieti': 'oproti sa od začiatku svieti', 'zasvieti': 'oproti bola tma a človek si práve znova zasvieti, na druhú scénu po sebe'})),
-        ['povel'], kde='vec scena', kiks={'zhasne_oproti': 'potiahne šnúrku lampy v okne oproti a zhasne tam, u teba svieti ďalej'})
+@kulisa('Svetlo v byte, dva pohľady. Izba: oslovený človek veľký pod svietiacou lampou hovorí mobilu povel. Domy: v noci dva domy zvonka vedľa seba, na každom jedno veľké svietiace okno, menovky Ty a Sused, jedno okno zhasne. Najprv izba, v ďalšej scéne domy. Na svetlo, ovládanie na diaľku, suseda.',
+        dict(stav='domy', typ='sused', ikona='noviny', kiks='zhasne_oproti'),
+        dict(stav=vyber({'izba': 'ty doma pod lampou, povieš povel', 'domy': 'tvoj dom a dom suseda zvonka, bez Kiksa zhasne u teba'}), povel=txt(14, 'len v izbe: čo mobilu povieš, napríklad Vypni sa.; s výkričníkom sa trasie'),
+             typ=kto('len pri domoch: kto býva vo vedľajšom dome'), ikona=ikona('len pri domoch: čo má ten vedľa v rukách, napríklad knihu; pri pointe ju drží tiež')),
+        ['stav'], kde='vec scena', kiks={'zhasne_oproti': 'len pri domoch: siahne susedovi do okna a zhasne mu lampu, u teba svieti ďalej'})
 def svetla(p, akt):
-    x, zv, ak = .15, [], {}
-    if p.get('stav') == 'zasvieti':
-        ak['zasvieti'], x = .45, .85
-        zv.append((.45, 'cvak', .5))
-    ak['povel'] = x
-    zv.append((x, 'pop', .3))
-    z = x + (1.3 if akt else .6)
+    if p['stav'] == 'izba' and not akt:
+        return Cas(max(1.5, .5 + cit(p.get('povel') or 'Zhasni.')), {}, dict(povel=.25, deje=.4), [(.25, 'pop', .35)])
+    z = 1.35 if akt else .8
+    ak, zv = dict(zhasne=z, deje=z), [(0, 'whoosh', .2), (z, 'cvak', .8)]
     if akt:
-        ak.update(kiks=x + .5, hotovo=z)
-        zv.append((x + .5, 'skrt', .5))
-    ak.update(zhasne=z, deje=z)
-    zv.append((z, 'cvak', .8))
+        ak.update(kiks=.7, hotovo=z)
+        zv.append((.7, 'skrt', .5))
     return Cas(z + .85, {}, ak, zv)
