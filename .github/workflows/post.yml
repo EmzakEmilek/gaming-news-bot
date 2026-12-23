@@ -36,7 +36,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: bot
+  group: post   # nie "bot": rýchle komentáre po poste držia tú skupinu 2 hodiny a rozlúčka by čakala
   cancel-in-progress: false
 
 jobs:
