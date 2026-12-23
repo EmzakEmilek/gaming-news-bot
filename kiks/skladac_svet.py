@@ -51,7 +51,7 @@ def obchod(p, akt):
 @kulisa('Zatvorené dvere, ozve sa zvonček, otvoria sa a stojí v nich človek, prípadne niečo drží. Na kuriéra, suseda, návštevu. Kto povie pointu, nech je ten istý človek.',
         dict(typ='kurier', ikona='obalka'),
         dict(typ=kto('kto stojí za dverami'), ikona=ikona('čo drží v rukách'), na_dlani=ano('vec je maličká a drží ju na vystretej dlani, napríklad gauč z bábikovského domčeka'), text=txt(40, 'čo povie; pointu sem nepíš'),
-             otvara=dict(type='object', properties=dict(typ=kto('kto otvára'), pyzamo=ano('je v pyžame, chystal sa spať'), zupan=ano('je v župane a má uterák na hlave, práve vyšiel zo sprchy')), required=['typ'], description='kto dvere otvára zvnútra, stojí vľavo vedľa nich')),
+             otvara=dict(type='object', properties=dict(typ=kto('kto otvára'), pyzamo=ano('je v pyžame, chystal sa spať'), zupan=ano('je v župane, návštevu nečakal')), required=['typ'], description='kto dvere otvára zvnútra, stojí vľavo vedľa nich')),
         ['typ'], kiks={'otvori': 'otvorí dvere on'})
 def dvere(p, akt):
     o = .6

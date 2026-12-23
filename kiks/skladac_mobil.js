@@ -45,7 +45,7 @@ KUL.hovor=(p,u,t,o)=>{const z=o.z,typ=p.typ,zv=p.akcia==='zvoni',on=typ&&u>=z.zd
 HAK.hovor=(p,u,t,typ)=>({vedla:p.typ?GG(800,1240,.82,5,panel(0,0,270,350,riadok(0,-60,236,90,p.meno,INK,'middle')+T(0,20,62,p.cas||'0:0'+Math.min(9,4+Math.floor(u)),INK,'middle',800)+_hovbtn(0,100,46,INK,135),{rx:50})):''});
 
 const _dav=['kamaratka','pan','kamarat','teta','sused','manzelka','klient','babka','kurier','doktor','predavacka','kamarat','teta','kamaratka','pan','manzelka'];
-KUL.skupina=(p,u,t,o)=>{const z=o.z,N=Math.max(2,Math.min(9999,Math.round(p.clenov))),n=Math.min(N,5),po=u>=z.precitane,s=.68,c=Math.max(1,Math.round(N*(o.kde==='scena'?post(u,z.hlavy,z.precitane):1))),ps=`${c} ${c===1?'člen':c<5?'členovia':'členov'}`;let h=riadok(0,-278,860,112,p.nazov,FG,'middle')+GG(0,-220,nast(u,z.hlavy),0,riadok(0,34,700,86,ps,FG,'middle'));
+KUL.skupina=(p,u,t,o)=>{const z=o.z,N=Math.max(2,Math.min(9999,Math.round(p.clenov))),n=Math.min(N,5),po=u>=z.precitane,s=.68,ps=`${N} ${N<5?'členovia':'členov'}`;let h=riadok(0,-278,860,112,p.nazov,FG,'middle')+GG(0,-220,nast(u,z.hlavy),0,riadok(0,34,700,86,ps,FG,'middle'));
  for(let i=0;i<n;i++){const x=(i-(n-1)/2)*(860-122*2*s-16)/4,y=p.text?248:120;h+=GG(x,y,nast(u,z.hlavy+i*.07,.2),0,clovek(0,0,s,['babka','kamarat','teta','pan','kamaratka'][i],{telo:0,oci:po?'velke':'ok',look:[-x/500,-1]}))}
  return{h:h+(p.text?_hovorim(84,250,p.text,nast(u,z.sprava),112):''),k:{x:320,y:40,ruka:'prst'},kx:DARK?760:240}};
 

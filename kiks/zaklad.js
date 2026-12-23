@@ -51,10 +51,14 @@ const pointa=(t,u,typ,kto,text,{od=.15,y=1290,s=1.35,x=265,n=0,oci='ok',kiks:k=1
  return clovek(x,y,s,typ,{m:hov,oci,look:[.5,-.4],dole:700})+bub(80,y-175*s-70-h,l,{kto,fs,q,ch:170})+(k?K(t,9,{mood:'podfuk',x:800,y:y+170,s:1.15,look:[-1,-.6]}):'')};
 
 // ---- KONIEC: Kiks si vedie skóre. Riadok Ja (chyby Kiksa a elektroniky) a riadok Ty (chyby ľudí), čiarka pribudne tomu, kto to spôsobil.
-// n = čiarok v jeho riadku aj s novými, m = koľko ich pribudne teraz; druhý riadok má z názvu chyby stále rovnaký počet
-const _skDruhy=(n,nazov)=>nazov==='Kto je Kiks'?4:Math.max(2,Math.min(8,n-1+[...nazov].reduce((a,c)=>a+c.codePointAt(0),0)%3)),_skX=i=>-52+(i%5)*35+Math.floor(i/5)*172,_skY=d=>d==='p'?-196:34;
+// _skX a _skCiar kreslia spočítateľné čiarky v predstavovacom reeli
+const _skX=i=>-52+(i%5)*35+Math.floor(i/5)*172,_skY=d=>d==='p'?-196:34;
 const _skCiar=(n,P,Y,c)=>{let r='';for(let i=0;i<n;i++){const k=i%5,q=P(i),X=_skX(i),h=128;if(q<=0)continue;r+=k<4?`<path d="M${X} ${Y}v${h*q}" stroke="${c}" stroke-width="16" stroke-linecap="round"/>`:`<path d="M${X-162} ${Y+h*.86}L${lerp(X-162,X-14,q)} ${lerp(Y+h*.86,Y+h*.14,q)}" stroke="${c}" stroke-width="16" stroke-linecap="round"/>`}return r};
-blok=(x,y,n,P,s,nazov,m=1)=>{const d=DARK?'p':'z',o=_skDruhy(n,nazov),R=(r,txt)=>T(-234,_skY(r)+100,104,txt,r==='p'?PINK:'#fff')+(r===d?_skCiar(n,P,_skY(r),'#fff'):_skCiar(o,()=>1,_skY(r),SD));
+// Zápisník sa vedie dlho: staršie čiarky miznú vľavo, preto sa z neho nedá odčítať presný počet a skóre medzi reelmi si neprotirečí.
+// _zN = koľko čiarok má posledná skupina riadku (1 až 4, z názvu chyby stále rovnako), _zX = miesto čiarky v nej
+const _zN=(n,nazov,k)=>1+([...nazov].reduce((a,c)=>a+c.codePointAt(0),0)*k+n)%4,_zX=i=>120+i*28;
+const _zRiadok=(g,P,Y,c)=>{const C1=(X,q,o)=>q>0?`<path d="M${X} ${Y}v${128*q}" stroke="${c}" stroke-width="15" stroke-linecap="round" opacity="${o}"/>`:'';let r=C1(-90,1,.1)+C1(-62,1,.22)+[.36,.5,.68,.86].map((o,i)=>C1(-14+i*28,1,o)).join('')+`<path d="M-30 ${Y+110}L86 ${Y+18}" stroke="${c}" stroke-width="15" stroke-linecap="round" opacity=".6"/>`;for(let i=0;i<g;i++)r+=C1(_zX(i),P(i),1);return r};
+blok=(x,y,n,P,s,nazov,m=1)=>{const d=DARK?'p':'z',R=(r,txt)=>T(-234,_skY(r)+100,104,txt,r==='p'?PINK:'#fff')+(r===d?_zRiadok(Math.max(m,_zN(n,nazov,1)),P,_skY(r),'#fff'):_zRiadok(_zN(n,nazov,3),()=>1,_skY(r),SD));
  return GG(x,y,s,0,`<path d="${RR(-270,-250,540,500,62)}" fill="${INK}" stroke="${DARK?GR:PAPER}" stroke-width="11"/>${R('p','Ja')}<path d="M-222 -16H222" stroke="${SD}" stroke-width="7" stroke-linecap="round"/>${R('z','Ty')}`)};
-pisem=(x,y,s,n,u,nazov,m=1)=>{n=Math.min(9,n);const TT=i=>.24+(i-(n-m))*.17,P=i=>i<n-m?1:cl((u-TT(i))/.15),a=Math.max(n-m,Math.min(n-1,n-m+Math.floor((u-.24)/.17))),Y=_skY(DARK?'p':'z'),od=io((u-TT(n-1)-.24)/.22),r=back(u/.18,1.1),Y0=lerp(2300,y,r),px=a%5<4?_skX(a):lerp(_skX(a)-162,_skX(a)-14,P(a)),py=a%5<4?Y+128*P(a):Y+lerp(110,18,P(a)),x0=x+px*s+16,y0=Y0+py*s+26;return blok(x,Y0,n,P,s,nazov,m)+hand(lerp(x0,x+215*s,od),lerp(y0,Y0+250*s,od),{k:'past',s:1.05*s,r:-10,bg:INK})};
+pisem=(x,y,s,n,u,nazov,m=1)=>{const g=Math.max(m,_zN(n,nazov,1)),TT=i=>.24+(i-(g-m))*.17,P=i=>i<g-m?1:cl((u-TT(i))/.15),a=Math.max(g-m,Math.min(g-1,g-m+Math.floor((u-.24)/.17))),Y=_skY(DARK?'p':'z'),od=io((u-TT(g-1)-.24)/.22),r=back(u/.18,1.1),Y0=lerp(2300,y,r),x0=x+_zX(a)*s+16,y0=Y0+(Y+128*P(a))*s+26;return blok(x,Y0,n,P,s,nazov,m)+hand(lerp(x0,x+215*s,od),lerp(y0,Y0+250*s,od),{k:'past',s:1.05*s,r:-10,bg:INK})};
 zaver=(t,u,n,nazov,m=1)=>K(t,9,{mood:'podfuk',x:400,y:790,s:lerp(1.75,1.95,back(u/.18,1.3)),look:[0,0]})+pisem(620,1335,1.06,n,u,nazov,m);

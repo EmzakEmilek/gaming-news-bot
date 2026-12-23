@@ -111,7 +111,7 @@ def hovor(p, akt):
         ['nazov', 'clenov'], kde='vec scena', kiks={'posle': 'pošle ju tam on'})
 def skupina(p, akt):
     x = .1 + (.5 if akt else 0)
-    h = x + (cit(p.get('text'), zac=.2, slovo=.13) if p.get('text') else 0) + .1
+    h = x + (cit(p.get('text'), zac=.2, slovo=.08) if p.get('text') else 0)
     c = Cas(h + 1.5, dict(sprava=x, hlavy=h), dict(precitane=h + .65, deje=h + .65), [(x, 'pop', .35)] + [(h + i * .07, 'tuk', .2) for i in range(8)])
     if akt:
         c.akcie.update(kiks=x - .05, hotovo=x + .2)
