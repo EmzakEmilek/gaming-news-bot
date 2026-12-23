@@ -27,7 +27,10 @@ class R2:
         self.bucket = env["KIKS_R2_BUCKET"]
         self.s3 = boto3.client("s3", endpoint_url=adresa, region_name="auto", aws_access_key_id=env["KIKS_R2_ACCESS_KEY_ID"],
                                aws_secret_access_key=env["KIKS_R2_SECRET_ACCESS_KEY"],
-                               config=Config(retries={"max_attempts": 4, "mode": "standard"}))
+                               # R2 nepodporuje všetky kontrolné súčty, ktoré boto3 od verzie 1.36 posiela samo
+                               config=Config(retries={"max_attempts": 4, "mode": "standard"},
+                                             request_checksum_calculation="when_required",
+                                             response_checksum_validation="when_required"))
 
     def get(self, kluc: str) -> bytes:
         return self.s3.get_object(Bucket=self.bucket, Key=kluc)["Body"].read()

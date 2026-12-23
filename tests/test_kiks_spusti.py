@@ -76,3 +76,22 @@ def test_log_neprezradi_scenar(sklad, monkeypatch, capsys):
     monkeypatch.setattr(spusti, "vyrob", lambda *a: {"ok": False, "chyba": "pointa: tajný text"})
     assert spusti.main() == 1
     assert "tajný" not in capsys.readouterr().out
+
+
+def test_do_r2_nejdu_kontrolne_sucty_navyse():
+    pytest.importorskip("boto3")
+    r2 = spusti.R2({"KIKS_R2_ACCOUNT_ID": "ucet", "KIKS_R2_BUCKET": "kiks", "KIKS_R2_ACCESS_KEY_ID": "a",
+                    "KIKS_R2_SECRET_ACCESS_KEY": "b"})
+    hlavicky = {}
+
+    def zachyt(request, **_):
+        from botocore.awsrequest import AWSResponse
+        hlavicky.update({k.lower(): v.decode() if isinstance(v, bytes) else v for k, v in request.headers.items()})
+        odpoved = AWSResponse(request.url, 200, {}, None)
+        odpoved._content = b""
+        return odpoved
+
+    r2.s3.meta.events.register("before-send.s3.PutObject", zachyt)
+    r2.put("kiks/vysledky/7-2.json", b"{}", "application/json")
+    assert hlavicky["content-type"] == "application/json"
+    assert not [k for k in hlavicky if "checksum" in k or k in ("x-amz-trailer", "content-encoding")]
