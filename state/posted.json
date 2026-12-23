@@ -5479,5 +5479,27 @@
     ],
     "photo_url": "https://gamepress.cz/wp-content/uploads/2026/04/Zelda-composer.webp",
     "photo_credit": "Gamepress.cz"
+  },
+  {
+    "date": "2026-12-23",
+    "slot": "rano",
+    "at": "2026-12-23T11:54:11.271498+00:00",
+    "story": "Rozlúčka",
+    "headline": "Rozlúčka",
+    "links": [],
+    "sources": [],
+    "format": "single",
+    "category": "INFO",
+    "rumor": false,
+    "media_id": "18105913892404886",
+    "permalink": "https://www.instagram.com/p/DhSkQn3odLs/",
+    "cost_usd": 0.0,
+    "story_id": null,
+    "concept": "farewell",
+    "key": null,
+    "hook": null,
+    "facts": [],
+    "photo_url": null,
+    "photo_credit": null
   }
 ]
